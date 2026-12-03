@@ -21,7 +21,8 @@ const games = [
   "Whiteout Survival V5 Europe",
   "Whiteout Survival V5 China",
   "Whiteout Survival UV V6",
-  "KingShot V4"
+  "KingShot V4",
+  "Endless Winter"
 ];
 
 let selectedGame = "";
@@ -199,7 +200,7 @@ function showDashboard(skipHistory = false) {
   }
   if(window.__frostYoutubeFixerHistory){window.__frostYoutubeFixerHistory=false;history.replaceState(null,"",location.pathname+location.search);}
   selectedGame=""; addAdminStyles();
-  const items=[["Whiteout Survival V4","❄️"],["Whiteout Survival V5 Europe","🇪🇺"],["Whiteout Survival V5 China","🇨🇳"],["Whiteout Survival UV V6","🧊"],["KingShot V4","👑"]];
+  const items=[["Whiteout Survival V4","❄️"],["Whiteout Survival V5 Europe","🇪🇺"],["Whiteout Survival V5 China","🇨🇳"],["Whiteout Survival UV V6","🧊"],["KingShot V4","👑"],["Endless Winter","🌨️"]];
   const cards=items.map(([name,icon])=>'<button class="fs-game-card" onclick="openGameByName(\''+safe(name)+'\')"><span>'+icon+'</span><strong>'+safe(name.replace("Whiteout Survival UV V6","Whiteout Survival V6"))+'</strong><b>Manage Game →</b></button>').join("");
   $("adminContent").innerHTML='<section class="fs-admin-hero"><small>❄ RESTRICTED MANAGEMENT AREA</small><h1>Frost Survival Admin Console</h1><p>Manage games, community, growth and content in one place.</p></section>'+
   '<div class="fs-quick-grid"><a class="fs-quick-card fs-discord" href="discord-control/"><span>🎮</span><div><strong>Discord Control Panel</strong><small>Manage server, roles and community</small></div><b>›</b></a><button class="fs-quick-card" onclick="showTab(\'growth\')"><span>📊</span><div><strong>Promotion &amp; Growth Center</strong><small>Analytics and community growth tools</small></div><b>›</b></button></div>'+
@@ -811,7 +812,8 @@ const agentGameCatalog = [
   {key:"Whiteout Survival V5 Europe", label:"Whiteout Survival V5 Europe", panelUrl:"https://panel.europeeu1.com/login", panel2Key:"Whiteout Survival V5 Europe — Voz Pakistan Agent Panel", panel2Name:"Voz Pakistan Agent Panel", liveKey:"Livestreaming Account — Whiteout Survival V5 Europe", liveUrl:"https://promo.europeeu1.com", live2Key:"Livestreaming Account — Whiteout Survival V5 Europe — Account 2", live2Url:"https://promo.europeeu1.com", icon:"🇪🇺"},
   {key:"Whiteout Survival UV V6", label:"Whiteout Survival V6", panelUrl:"https://play.whiteoutsurvivalhq.com/seller", liveKey:"Livestreaming Account — Whiteout Survival UV V6", liveUrl:"", icon:"❄"},
   {key:"KingShot V4", label:"KingShot V4", panelUrl:"https://dlcms.bbwgtg.xyz/login", liveKey:"Livestreaming Account — KingShot V4", liveUrl:"", icon:"👑"},
-  {key:"Sword Legend Global", label:"Sword Legend Global", panelUrl:"https://pxy.dlzjzty.com/login", liveKey:"Livestreaming Account — Sword Legend Global", liveUrl:"", icon:"⚔️"}
+  {key:"Sword Legend Global", label:"Sword Legend Global", panelUrl:"https://pxy.dlzjzty.com/login", liveKey:"Livestreaming Account — Sword Legend Global", liveUrl:"", icon:"⚔️"},
+  {key:"Endless Winter", label:"Endless Winter", panelUrl:"https://endlesswinter.online/agents", liveKey:null, liveUrl:"", icon:"🌨️"}
 ];
 let agentVaultRecords = [];
 function agentCopy(text) {
@@ -842,7 +844,7 @@ function openAgentUrlInChrome(id) {
 }
 function showAgentGameList(skipHistory = false) {
   if (!skipHistory) pushAdminView({ frostAdminView: "agents-list" }, "#admin-agents");
-  const cards=agentGameCatalog.map((g,i)=>'<button class="agent-game-tile" type="button" onclick="openAgentGame('+i+')"><span class="agent-game-icon">'+g.icon+'</span><span class="agent-game-name">'+safe(g.label)+'</span><span class="agent-game-sub">Agent Panel + Live Streaming</span><span class="agent-game-arrow">›</span></button>').join("");
+  const cards=agentGameCatalog.map((g,i)=>'<button class="agent-game-tile" type="button" onclick="openAgentGame('+i+')"><span class="agent-game-icon">'+g.icon+'</span><span class="agent-game-name">'+safe(g.label)+'</span><span class="agent-game-sub">'+(g.liveKey?"Agent Panel + Live Streaming":"Agent Panel — Live Streaming Coming Later")+'</span><span class="agent-game-arrow">›</span></button>').join("");
   $("agentVaultCards").innerHTML='<div class="agent-game-grid">'+cards+'</div>';
 }
 async function showAgentStreaming(skipHistory = false) {
@@ -874,7 +876,7 @@ function openAgentGame(index, skipHistory = false) {
       '<label>Password</label><div class="agent-url-line"><input class="input" id="'+id+'Pass" type="password" value="'+safe(record.password||"")+'" maxlength="1000" autocomplete="new-password" placeholder="Add password"><button type="button" class="agent-copy-btn" onclick="copyAgentField(\''+id+'Pass\')">Copy</button><button type="button" class="agent-copy-btn" onclick="toggleAgentPassword(\''+id+'Pass\',this)">Show</button></div>'+
       '<div class="agent-card-actions"><button type="button" onclick="saveAgentAccount(\''+id+'\',\''+safe(key)+'\',this,\''+kind+'\')">🔒 Save Account</button><button type="button" class="secondary" onclick="copyAgentAll(\''+id+'\',\''+safe(title)+'\',\''+kind+'\')">▣ Copy All Details</button></div></section>';
   };
-  $("agentVaultCards").innerHTML='<div class="agent-game-banner"><span>'+g.icon+'</span><div><h2>'+safe(g.label)+'</h2><p>Agent Panels &amp; Live Streaming Accounts</p></div></div><div class="agent-detail-grid">'+makeCard("panel",panel,panelId,g.panelUrl,g.key,g.label,"Main Europe Agent Panel")+(g.panel2Key?makeCard("panel",panel2,"detailPanel2",g.panelUrl,g.panel2Key,g.label,g.panel2Name):"")+makeCard("live",live,liveId,g.liveUrl,g.liveKey,g.label)+ (g.live2Key?makeCard("live",live2,"detailLive2",g.live2Url,g.live2Key,g.label,"European Version — Account 2"):"")+'</div>'+(g.key==="Whiteout Survival V5 Europe"?'<section class="agent-detail-card" style="margin-top:16px"><div class="agent-card-title"><span>🔗</span><div><h3>Europe Promo Link Generator</h3><small>Enter your promo code on the official generator to create an invite link</small></div></div><label>Promo generator URL</label><div class="agent-url-line"><input class="input" id="europePromoGeneratorUrl" value="https://promo.europeeu1.com/" readonly><button type="button" class="agent-copy-btn" onclick="copyAgentField(\'europePromoGeneratorUrl\')">Copy</button></div><div class="agent-link-actions"><a class="agent-copy-btn" href="https://promo.europeeu1.com/" target="_blank" rel="noopener noreferrer" style="text-decoration:none">Open Promo Link Generator ↗</a></div></section>':'');
+  $("agentVaultCards").innerHTML='<div class="agent-game-banner"><span>'+g.icon+'</span><div><h2>'+safe(g.label)+'</h2><p>'+(g.liveKey?"Agent Panels &amp; Live Streaming Accounts":"Agent Panel — Live Streaming Account Will Be Added Later") +'</p></div></div><div class="agent-detail-grid">'+makeCard("panel",panel,panelId,g.panelUrl,g.key,g.label,g.key==="Endless Winter"?"Endless Winter Agent Panel":"Main Europe Agent Panel")+(g.panel2Key?makeCard("panel",panel2,"detailPanel2",g.panelUrl,g.panel2Key,g.label,g.panel2Name):"")+(g.liveKey?makeCard("live",live,liveId,g.liveUrl,g.liveKey,g.label):"")+ (g.live2Key?makeCard("live",live2,"detailLive2",g.live2Url,g.live2Key,g.label,"European Version — Account 2"):"")+'</div>'+(g.key==="Whiteout Survival V5 Europe"?'<section class="agent-detail-card" style="margin-top:16px"><div class="agent-card-title"><span>🔗</span><div><h3>Europe Promo Link Generator</h3><small>Enter your promo code on the official generator to create an invite link</small></div></div><label>Promo generator URL</label><div class="agent-url-line"><input class="input" id="europePromoGeneratorUrl" value="https://promo.europeeu1.com/" readonly><button type="button" class="agent-copy-btn" onclick="copyAgentField(\'europePromoGeneratorUrl\')">Copy</button></div><div class="agent-link-actions"><a class="agent-copy-btn" href="https://promo.europeeu1.com/" target="_blank" rel="noopener noreferrer" style="text-decoration:none">Open Promo Link Generator ↗</a></div></section>':'');
 }
 async function copyAgentAll(id,title,kind) {
   const url=$(id+"Url")?.value?.trim()||"", agentId=$(id+"AgentId")?.value?.trim()||"", username=$(id+"User")?.value?.trim()||"", password=$(id+"Pass")?.value||"", referral=$(id+"Referral")?.value?.trim()||"";
