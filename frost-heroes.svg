@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="620" viewBox="0 0 1600 620">
+<defs>
+ <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#123f79"/><stop offset=".55" stop-color="#0b77a7"/><stop offset="1" stop-color="#041b36"/></linearGradient>
+ <linearGradient id="ice" x2="0" y2="1"><stop stop-color="#e8fbff"/><stop offset="1" stop-color="#559dc8"/></linearGradient>
+ <linearGradient id="coat" x2="1" y2="1"><stop stop-color="#d7f5ff"/><stop offset=".45" stop-color="#477fa6"/><stop offset="1" stop-color="#142c4e"/></linearGradient>
+ <linearGradient id="red" x2="1" y2="1"><stop stop-color="#ffdbb0"/><stop offset=".5" stop-color="#a8394a"/><stop offset="1" stop-color="#391e3a"/></linearGradient>
+ <linearGradient id="gold" x2="1" y2="1"><stop stop-color="#fff0b3"/><stop offset=".5" stop-color="#a67b37"/><stop offset="1" stop-color="#34294a"/></linearGradient>
+ <radialGradient id="glow"><stop stop-color="#aaf4ff" stop-opacity=".8"/><stop offset="1" stop-color="#28bfff" stop-opacity="0"/></radialGradient>
+ <filter id="shadow"><feGaussianBlur stdDeviation="12"/></filter>
+</defs>
+<rect width="1600" height="620" fill="url(#sky)"/>
+<circle cx="1160" cy="130" r="280" fill="url(#glow)"/>
+<path d="M0 330 150 170l100 100 130-180 160 220 170-150 150 170 160-190 150 160 120-140 160 180v280H0Z" fill="#bdeeff" opacity=".45"/>
+<path d="M0 420 170 260l140 140 170-190 180 220 180-170 170 190 180-180 170 190 140-110v270H0Z" fill="#e4faff" opacity=".28"/>
+<!-- frozen citadel -->
+<g fill="#d9f7ff" stroke="#83dfff" stroke-width="5" opacity=".9">
+ <path d="M900 340V190h55V130h42v60h42V95h54v95h52v-65h44v65h64v150Z"/>
+ <path d="M930 190h25v-40h20v40h25v-55h20v55h25v-75h25v75h25v-48h22v48h45v150H930Z" fill="#8bd2f4"/>
+</g>
+<path d="M0 480q260-80 480 0t430-5 690 0v145H0Z" fill="#d8f6ff"/>
+<!-- rear snow pine trees -->
+<g fill="#062a4b" opacity=".8"><path d="m90 470 55-170 55 170h-30l45 90H75l45-90Z"/><path d="m1450 470 60-200 60 200h-34l50 100h-180l50-100Z"/><path d="m1330 485 45-150 50 150h-27l38 75h-135l38-75Z"/></g>
+<!-- left hero: rugged frost captain -->
+<g transform="translate(340 175)">
+ <ellipse cx="0" cy="395" rx="160" ry="28" fill="#06213e" opacity=".5" filter="url(#shadow)"/>
+ <path d="M-105 190Q-160 250-150 400l-40 80h380l-45-85q10-160-55-205Z" fill="url(#coat)" stroke="#d7f8ff" stroke-width="8"/>
+ <path d="M-100 210Q-175 205-180 290l70 48 45-70M95 205q100 0 125 90l-80 45-55-72" fill="#e8fbff" stroke="#b8eaff" stroke-width="12"/>
+ <path d="M-78 130Q-90 35 0 25q100 0 90 110l-22 80H-65Z" fill="#d7a77d"/>
+ <path d="M-90 112Q-120 0-5-12q110 0 110 112l-28-42-35-25-70 8Z" fill="#e8f7ff" stroke="#8dbed9" stroke-width="12"/>
+ <path d="M-65 143q30 22 65 0M-52 105h20m45 0h20" stroke="#25334a" stroke-width="9" stroke-linecap="round"/>
+ <path d="M-42 170q45 35 85 0l-18 70h-55Z" fill="#f1f8f6"/>
+ <path d="M-48 250 0 300l48-50-20 115H-28Z" fill="#153c62"/>
+ <path d="M-105 255q-70 55-65 145l55 18 35-100M100 255q75 50 80 145l-55 18-40-100" fill="#294e70" stroke="#c4efff" stroke-width="7"/>
+</g>
+<!-- center hero: ice mage -->
+<g transform="translate(760 200)">
+ <ellipse cx="0" cy="375" rx="145" ry="25" fill="#06213e" opacity=".5" filter="url(#shadow)"/>
+ <path d="M-95 180Q-140 245-130 390l-35 75h330l-38-80q15-150-55-205Z" fill="#244e8a" stroke="#9deaff" stroke-width="7"/>
+ <path d="M-105 205q-90 5-110 95l70 40 60-75M100 205q95 0 115 95l-75 40-60-75" fill="#eafaff" stroke="#9deaff" stroke-width="12"/>
+ <path d="M-70 120Q-90 15 0 10q95 0 75 115l-20 75h-110Z" fill="#e6b58f"/>
+ <path d="M-92 115Q-120 0-8-25q100 0 100 120l-28-50-50-20-70 38Z" fill="#d9f8ff" stroke="#7fc9ec" stroke-width="9"/>
+ <path d="M-48 135h22m48 0h22" stroke="#18345c" stroke-width="8" stroke-linecap="round"/>
+ <path d="M-35 174q35 22 70 0" fill="none" stroke="#a54c65" stroke-width="7" stroke-linecap="round"/>
+ <path d="M-80 265 0 330l80-65-34 140h-92Z" fill="#d4f7ff"/>
+ <path d="M-128 280q-55 70-35 145l55 15 38-100M128 280q55 70 35 145l-55 15-38-100" fill="#315f9a" stroke="#a5eaff" stroke-width="8"/>
+ <path d="M125 250 180 115" stroke="#d7faff" stroke-width="12" stroke-linecap="round"/><path d="m180 115 0-55m-25 30 50 0" stroke="#aaf2ff" stroke-width="9" stroke-linecap="round"/>
+</g>
+<!-- right hero: red scarf scout -->
+<g transform="translate(1130 205)">
+ <ellipse cx="0" cy="370" rx="135" ry="24" fill="#06213e" opacity=".5" filter="url(#shadow)"/>
+ <path d="M-90 175Q-130 230-125 390l-35 75h320l-38-85q8-155-55-205Z" fill="url(#red)" stroke="#f7d4cf" stroke-width="7"/>
+ <path d="M-90 205q-90 5-115 90l68 40 60-70M90 205q90 0 115 90l-70 40-60-70" fill="#f1e8e1" stroke="#d7b3b6" stroke-width="11"/>
+ <path d="M-65 120Q-80 15 0 15q85 0 72 110l-18 70h-105Z" fill="#d99b77"/>
+ <path d="M-90 100Q-95 5-10-20q105-5 105 115l-30-35-55-10-65 42Z" fill="#5b3141" stroke="#d49a87" stroke-width="10"/>
+ <path d="M-48 130h20m45 0h20" stroke="#38233b" stroke-width="8" stroke-linecap="round"/>
+ <path d="M-35 170q35 22 70 0" fill="none" stroke="#77354a" stroke-width="7" stroke-linecap="round"/>
+ <path d="M-95 255q-70 75-55 160l60 10 35-105M95 255q70 75 55 160l-60 10-35-105" fill="#652f4b" stroke="#e9c5c4" stroke-width="7"/>
+ <path d="M-80 200q75 75 165 0l-5 65q-85 55-165-2Z" fill="#ef465c"/>
+</g>
+<!-- rightmost king -->
+<g transform="translate(1450 255) scale(.78)">
+ <path d="M-110 190Q-145 245-135 400l-30 70h330l-35-85q10-150-55-195Z" fill="url(#gold)" stroke="#f8e8bd" stroke-width="9"/>
+ <path d="M-65 110Q-80 5 0 0q85 0 75 110l-18 65h-110Z" fill="#dca47c"/>
+ <path d="m-95 68 35-65 45 35 35-40 45 70-22 20h-115Z" fill="#ffd45a" stroke="#fff1b2" stroke-width="9"/>
+ <path d="M-50 130h22m45 0h22" stroke="#4b3140" stroke-width="8" stroke-linecap="round"/>
+ <path d="M-90 200q-90 0-110 95l70 38 60-75M90 200q90 0 110 95l-70 38-60-75" fill="#f4ead8" stroke="#e8d5b5" stroke-width="12"/>
+</g>
+<!-- polar bear companion -->
+<g transform="translate(80 410)">
+ <ellipse cx="0" cy="105" rx="100" ry="18" fill="#0a3150" opacity=".5"/>
+ <path d="M-75 45q-10-65 45-70l20 20q50-45 85 5 35 55 0 95H-55q-35-10-20-50Z" fill="#f1fcff" stroke="#9edaf2" stroke-width="6"/>
+ <circle cx="-35" cy="-25" r="22" fill="#f1fcff" stroke="#9edaf2" stroke-width="6"/><circle cx="48" cy="-22" r="20" fill="#f1fcff" stroke="#9edaf2" stroke-width="6"/>
+ <ellipse cx="28" cy="45" rx="28" ry="21" fill="#fff"/><circle cx="38" cy="35" r="7" fill="#162a3f"/>
+ <path d="M-45 90v28m75-25v25" stroke="#d4eff9" stroke-width="18" stroke-linecap="round"/>
+</g>
+<!-- snow sparkles -->
+<g fill="#fff"><circle cx="120" cy="80" r="4"/><circle cx="540" cy="75" r="3"/><circle cx="950" cy="55" r="4"/><circle cx="1350" cy="90" r="3"/><circle cx="1510" cy="210" r="4"/><circle cx="620" cy="250" r="3"/><circle cx="1040" cy="300" r="3"/></g>
+</svg>
