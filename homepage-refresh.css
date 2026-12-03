@@ -120,3 +120,36 @@
  .home-page .extra-hub-card strong{font-size:10px}
  .home-page .extra-hub-card small{font-size:8px}
 }
+
+/* Mobile/tablet repair: prevent clipped hero text and corrupted sprite crops */
+@media(max-width:800px){
+ .home-page,.home-page body{width:100%;max-width:100%;overflow-x:hidden}
+ .home-page .hero-castle .hero-inner{width:92%;min-height:310px;padding:24px 0 20px;align-items:center}
+ .home-page .hero-castle .hero-copy{width:100%;max-width:100%;padding:8px 0;position:relative;left:auto;right:auto}
+ .home-page .hero-castle .hero-copy h1{display:block;width:100%;max-width:100%;font-size:clamp(42px,8vw,58px);line-height:.98;overflow-wrap:normal;word-break:normal;margin:8px 0}
+ .home-page .hero-castle .hero-tagline,.home-page .hero-castle .hero-copy>p:not(.hero-tagline){max-width:100%;width:100%;font-size:12px}
+ .home-page .hero-castle .hero-figure{display:none!important}
+ .home-page .hero-castle:before{background:radial-gradient(ellipse at 80% 20%,#07578b 0%,transparent 55%),linear-gradient(120deg,#031126,#06284a 68%,#031326)}
+ .home-page .hero-castle .hero-backdrop{background:linear-gradient(90deg,#02112630,#03172c10)}
+ .home-page .hero-stats{width:92%;grid-template-columns:repeat(2,minmax(0,1fr));margin:0 auto 12px}
+ .home-page .hero-stats>div{min-height:52px;padding:8px 10px;border-top:1px solid #147c9c;border-right:1px solid #147c9c}
+ .home-page .hero-stats>div:nth-child(even){border-right:0}
+ .home-page .hero-stats>div:first-child,.home-page .hero-stats>div:nth-child(2){border-top:0}
+ .home-page .hero-stats>div:last-child{grid-column:1/-1;border-right:0}
+ .home-page .game-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .home-page .game-art{height:124px;min-height:124px}
+ .home-page .game-portrait{display:none!important;background:none!important}
+ .home-page .game-art strong{width:100%;max-width:100%;margin:7px auto 0;font-size:clamp(16px,3.6vw,22px);text-align:center}
+ .home-page .game-art:before{background:radial-gradient(circle at 50% 35%,#9cecff35,transparent 48%),linear-gradient(135deg,transparent 40%,#ffffff0b 41%,transparent 70%)}
+ .home-page .game-art:after{height:32%}
+ .home-page .game-body{min-width:0}
+ .home-page .game h3{font-size:clamp(14px,2.8vw,17px);line-height:1.15}
+ .home-page .game p{font-size:11px;min-height:42px;overflow-wrap:anywhere}
+}
+@media(max-width:650px){
+ .home-page .hero-castle .hero-inner{min-height:320px}
+ .home-page .hero-castle .hero-copy h1{font-size:48px}
+ .home-page .game-art{height:116px;min-height:116px}
+ .home-page .game-grid{gap:8px}
+ .home-page .game-body{padding:9px 8px 11px}
+}
