@@ -1,166 +1,109 @@
-/* Frost Survival homepage — rebuilt cleanly to match the supplied 1536px reference */
-.home-page{background:#020b18;color:#eef8ff;overflow-x:hidden}
-.home-page .wrap{width:min(1460px,calc(100% - 64px));margin-inline:auto}
-.home-page .top{position:sticky;top:0;z-index:40;background:linear-gradient(90deg,#020b19f7,#061d35f7);border-bottom:1px solid #087db8;backdrop-filter:blur(15px)}
-.home-page .nav{width:min(1480px,96%);min-height:62px;display:flex;align-items:center;justify-content:space-between;gap:18px}
-.home-page .brand{flex:none;display:flex;align-items:center;gap:8px}
-.home-page .hood-logo{width:49px;height:52px;filter:drop-shadow(0 0 10px #00bfff80)}
-.home-page .brand-copy{font:900 22px/.83 var(--display);letter-spacing:.3px;color:#fff}
-.home-page .brand-copy small{display:block;margin-top:5px;font:800 8px var(--font);letter-spacing:2.5px;color:#12e4ed}
-.home-page nav{display:flex;align-items:center;justify-content:center;gap:clamp(9px,1.6vw,25px);font-size:13px;font-weight:750;color:#eaf7ff;white-space:nowrap}
-.home-page nav a{padding:7px 5px}
-.home-page nav a.active{padding:9px 17px;border:1px solid #57efff;border-radius:13px;background:linear-gradient(105deg,#02dce5,#087cff);box-shadow:0 0 20px #00cfff80;color:#fff}
-.home-page .nav-actions{display:flex;align-items:center;gap:12px;flex:none}
-.home-page .home-nav-icon{width:41px;height:41px;display:grid;place-items:center;border:1px solid #0c83b8;border-radius:50%;background:#04182c;color:#e8fbff;font-size:26px;line-height:1;box-shadow:0 0 13px #00bfff40}
-.home-page .hero-castle{position:relative;overflow:hidden;background:#03172e;border-bottom:2px solid #087fb7}
-.home-page .hero-castle:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#031126 0%,#03172ced 35%,#04182f45 60%,#03132610 100%),radial-gradient(ellipse at 70% 35%,#0f88bd40,transparent 55%)}
-.home-page .hero-castle .hero-backdrop{position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(90deg,#02112675 0%,transparent 72%)}
-.home-page .hero-castle .hero-inner{position:relative;z-index:1;width:min(1460px,96%);min-height:286px;padding:12px 0 8px;display:grid;grid-template-columns:minmax(0,.84fr) minmax(0,1.16fr);align-items:center;gap:18px}
-.home-page .hero-castle .hero-copy{position:relative;z-index:4;width:100%;max-width:640px;padding:10px 6px 12px 18px}
-.home-page .hero-kicker{display:inline-flex;align-items:center;padding:5px 14px;border:1px solid #e6c34b;border-radius:24px;background:#251d08d9;color:#fff0a9;font-size:12px;font-weight:900;letter-spacing:.8px;box-shadow:0 0 14px #f5c94455}
-.home-page .hero-castle .hero-copy h1{margin:9px 0 6px;font:italic 900 clamp(54px,5.2vw,82px)/.9 var(--display);letter-spacing:-1.2px;color:#f8fcff;text-shadow:0 3px 24px #00162f}
-.home-page .hero-castle .hero-copy h1 em{font-style:normal;color:#13e2d8}
-.home-page .hero-tagline{margin:8px 0 9px;color:#e8fbff;font-size:14px;line-height:1.35;font-weight:900}
-.home-page .hero-castle .hero-copy>p:not(.hero-tagline){max-width:590px;margin:0;color:#e5effa;font-size:14px;line-height:1.42}
-.home-page .hero-castle .hero-copy .actions{display:flex;gap:14px;flex-wrap:wrap;margin:17px 0 0}
-.home-page .hero-castle .hero-copy .actions .btn{min-width:170px;padding:11px 18px;border:1px solid #7df8ff;border-radius:14px;background:linear-gradient(105deg,#00e4df,#0ab6e8);color:#001b2c;font-size:14px;font-weight:900;box-shadow:0 0 18px #00d8eb70}
-.home-page .hero-castle .hero-copy .actions .btn.secondary{background:linear-gradient(105deg,#061b38,#111f5f);border-color:#9b8cff;color:#fff}
-.home-page .hero-castle .hero-figure{position:relative;z-index:1;display:block!important;width:100%;height:auto;aspect-ratio:846/286;overflow:hidden;background:#082846;border:0;border-radius:0;mask-image:none!important;opacity:1!important}
-.home-page .hero-castle .hero-figure .ice-mountain{display:none!important}
-.home-page .hero-castle .hero-team-image{position:static!important;display:block!important;width:100%!important;height:100%!important;max-width:none!important;object-fit:cover!important;object-position:center!important;filter:none!important}
-.home-page .hero-stats{position:relative;z-index:3;width:min(1460px,96%);margin:0 auto 13px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));overflow:hidden;border:1px solid #1bcde8;border-radius:15px;background:linear-gradient(100deg,#062742f5,#04182df5);box-shadow:0 0 25px #00cfff33}
-.home-page .hero-stats>div{position:relative;min-width:0;min-height:59px;padding:9px 12px;display:grid;grid-template-columns:34px 1fr;grid-template-rows:auto auto;align-content:center;column-gap:8px;border-right:1px solid #147b9d}
-.home-page .hero-stats>div:last-child{border-right:0}
-.home-page .hero-stats>div:before{grid-column:1;grid-row:1/3;align-self:center;text-align:center;color:#17e3ef;font-size:25px;font-weight:900}
-.home-page .hero-stats>div:nth-child(1):before{content:"♟"}
-.home-page .hero-stats>div:nth-child(2):before{content:"⬇"}
-.home-page .hero-stats>div:nth-child(3):before{content:"🎁"}
-.home-page .hero-stats>div:nth-child(4):before{content:"⬡"}
-.home-page .hero-stats>div:nth-child(5):before{content:"🚀"}
-.home-page .hero-stats b{grid-column:2;grid-row:1;font:900 23px/1 var(--display);color:#f3fbff}
-.home-page .hero-stats span{grid-column:2;grid-row:2;font-size:11px;line-height:1.25;color:#d6eafa}
-.home-page .games-section{width:min(1460px,96%);padding:13px 0 15px}
-.home-page .games-section>.section-heading{display:none}
+/* Frost Survival — full reference-matched homepage */
+html{scroll-behavior:smooth;scroll-padding-top:75px}
+body.home-page{margin:0;background:#020b18;color:#f2faff;font-family:Inter,Arial,sans-serif;overflow-x:hidden}
+.home-page *{box-sizing:border-box}.home-page a{color:inherit;text-decoration:none}
+.home-page .wrap{width:min(1460px,96%);margin-inline:auto}
+/* top navigation */
+.home-page .top{position:sticky;top:0;z-index:50;background:linear-gradient(90deg,#020a18f7,#061c35f7);border-bottom:1px solid #1689bc;backdrop-filter:blur(14px)}
+.home-page .nav{width:min(1480px,97%);min-height:62px;display:flex;align-items:center;justify-content:space-between;gap:15px}
+.home-page .brand{display:flex;align-items:center;gap:8px;flex:none;min-width:0}
+.home-page .hood-logo{width:49px;height:54px;flex:none;filter:drop-shadow(0 0 10px #00c8ff88)}.home-page .hood-logo svg{width:100%;height:100%}
+.home-page .brand-copy{font-family:'Barlow Condensed','Arial Narrow',Arial,sans-serif;font-size:22px;font-weight:950;line-height:.86;color:#fff}
+.home-page .brand-copy small{display:block;margin-top:6px;font:800 8px/1 Inter,Arial,sans-serif;letter-spacing:2.1px;color:#15deee}
+.home-page nav{display:flex;align-items:center;justify-content:center;gap:clamp(9px,1.55vw,23px);font-size:13px;font-weight:800;white-space:nowrap;color:#edf8ff}
+.home-page nav a{display:inline-flex;align-items:center;min-height:34px;padding:7px 5px}.home-page nav a.active{padding:8px 18px;border:1px solid #60f4ff;border-radius:13px;background:linear-gradient(105deg,#04dae7,#087dff);box-shadow:0 0 20px #00d7ff8c;color:#fff}.home-page nav a:hover{color:#38edff}
+.home-page .nav-actions{display:flex;align-items:center;gap:12px;flex:none}.home-page .home-nav-icon{width:41px;height:41px;display:grid;place-items:center;border:1px solid #167db2;border-radius:50%;background:#031a30;color:#eafaff;font-size:27px;line-height:1;box-shadow:0 0 14px #00bfff44}
+/* hero panel */
+.home-page .hero-banner{position:relative;overflow:hidden;border-bottom:2px solid #0b8cbb;background:linear-gradient(110deg,#031327 0%,#062344 45%,#04172d 100%)}
+.home-page .hero-banner:before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 6% 100%,#0b68a74d,transparent 47%),linear-gradient(130deg,transparent 42%,#0b77ba22 60%,transparent 80%)}
+.home-page .hero-backdrop{position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,#0211264a 0%,transparent 45%,#02122614 100%)}
+.home-page .hero-inner{position:relative;z-index:2;width:min(1460px,96%);min-height:286px;padding:0;display:grid;grid-template-columns:minmax(0,44%) minmax(0,56%);align-items:stretch}
+.home-page .hero-copy{position:relative;z-index:4;width:100%;max-width:650px;align-self:center;padding:18px 20px 19px 22px}
+.home-page .hero-kicker{display:inline-flex;align-items:center;padding:5px 15px;border:1px solid #e4c347;border-radius:24px;background:#281f09de;color:#fff0a2;font-size:12px;font-weight:950;box-shadow:0 0 13px #e4c34765}
+.home-page .hero-copy h1{margin:11px 0 7px;font:italic 950 clamp(56px,5.25vw,82px)/.9 'Barlow Condensed','Arial Narrow',Arial,sans-serif;letter-spacing:-1.3px;color:#f7fcff;text-shadow:0 3px 22px #00172e}
+.home-page .hero-copy h1 em{font-style:normal;color:#12e1d8}.home-page .hero-tagline{max-width:620px;margin:8px 0 9px;color:#e9faff;font-size:14px;line-height:1.35;font-weight:900}
+.home-page .hero-copy>p:not(.hero-tagline){max-width:580px;margin:0;color:#dfedfb;font-size:13px;line-height:1.48}
+.home-page .hero-inner .actions{display:flex;align-items:center;gap:13px;flex-wrap:wrap;margin:17px 0 0}
+.home-page .hero-inner .actions .btn{min-width:166px;padding:11px 18px;border:1px solid #80faff;border-radius:14px;background:linear-gradient(105deg,#00e5df,#06b9f0);color:#002035;font-size:14px;font-weight:950;box-shadow:0 0 18px #00dcf479}
+.home-page .hero-inner .actions .btn.secondary{background:linear-gradient(105deg,#071c40,#152b78);border-color:#a28cff;color:#fff}
+.home-page .hero-figure{position:relative;z-index:2;align-self:stretch;width:100%;min-width:0;aspect-ratio:725/249;overflow:hidden;background:#062344}
+.home-page .hero-image-slices{position:absolute;inset:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;overflow:hidden}
+.home-page .hero-image-slices img{display:block;width:100%;height:100%;min-width:0;object-fit:cover;object-position:center}
+.home-page .hero-figure:before{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;background:linear-gradient(90deg,#03172b26,transparent 22%,transparent 85%,#03132615)}
+/* stats */
+.home-page .hero-stats{position:relative;z-index:5;width:min(1460px,96%);margin:0 auto 13px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));overflow:hidden;border:1px solid #11c9e8;border-radius:15px;background:linear-gradient(100deg,#062945f5,#04182df6);box-shadow:0 0 24px #00cfff38}
+.home-page .hero-stats>div{min-width:0;min-height:60px;padding:8px 12px;display:grid;grid-template-columns:35px minmax(0,1fr);grid-template-rows:auto auto;align-content:center;column-gap:8px;border-right:1px solid #14799a}
+.home-page .hero-stats>div:last-child{border-right:0}.home-page .hero-stats>div:before{grid-column:1;grid-row:1/3;align-self:center;text-align:center;color:#16e4ef;font-size:25px;font-weight:950;line-height:1}
+.home-page .hero-stats>div:nth-child(1):before{content:"♟"}.home-page .hero-stats>div:nth-child(2):before{content:"⬇"}.home-page .hero-stats>div:nth-child(3):before{content:"♙"}.home-page .hero-stats>div:nth-child(4):before{content:"⬡"}.home-page .hero-stats>div:nth-child(5):before{content:"🚀"}
+.home-page .hero-stats b{grid-column:2;grid-row:1;color:#f1fbff;font:950 22px/1 'Barlow Condensed','Arial Narrow',Arial,sans-serif}
+.home-page .hero-stats span{grid-column:2;grid-row:2;color:#d4e8f7;font-size:11px;line-height:1.28}
+/* games */
+.home-page .games-section{width:min(1460px,96%);padding:14px 0 16px}.home-page .games-section>.section-heading{display:none}
 .home-page .game-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}
-.home-page .game{min-width:0;overflow:hidden;border:1px solid #149bd0;border-radius:16px;background:linear-gradient(150deg,#06345b,#031326 82%);box-shadow:inset 0 1px #ffffff18,0 8px 22px #0007;transition:transform .18s,border-color .18s}
-.home-page .game:hover{transform:translateY(-3px);border-color:#41e5f3}
-.home-page .game-art{position:relative;isolation:isolate;display:flex;align-items:center;justify-content:flex-end;overflow:hidden;height:151px;min-height:151px;padding:10px 9px;background:linear-gradient(140deg,#1e79ad,#0c3155 65%,#041529);text-align:center}
-.home-page .game-wos4 .game-art{background:linear-gradient(140deg,#1c82b9,#0a315a 65%,#04152b)}
-.home-page .game-cn .game-art{background:linear-gradient(140deg,#ed8b45,#9b3c37 58%,#251735)}
-.home-page .game-eu .game-art{background:linear-gradient(140deg,#4384b9,#173d72 58%,#071832)}
-.home-page .game-king .game-art{background:linear-gradient(140deg,#d1a15c,#68452f 55%,#0b1931)}
-.home-page .game-art:before{content:"";position:absolute;inset:0;z-index:0;background:radial-gradient(circle at 26% 22%,#d8f6ff75,transparent 30%),linear-gradient(130deg,transparent 44%,#ffffff18 45%,transparent 68%)}
-.home-page .game-art:after{content:"";position:absolute;inset:auto 0 0;height:22%;z-index:1;background:linear-gradient(0deg,#020d1dcc,transparent)}
-.home-page .game-portrait{position:absolute!important;left:0;bottom:0;z-index:2!important;display:block!important;width:48%;height:100%;overflow:hidden;pointer-events:none;background-image:url("frost-characters.webp?v=20261203-reference");background-repeat:no-repeat;background-size:400% 100%;background-position:0% center;filter:drop-shadow(0 5px 10px #0009)}
-.home-page .game-portrait.portrait-v4{background-position:0% center}
-.home-page .game-portrait.portrait-cn{background-position:33.3333% center}
-.home-page .game-portrait.portrait-eu{background-position:66.6667% center}
-.home-page .game-portrait.portrait-king{background-position:100% center}
-.home-page .game-art span{position:absolute;z-index:4;top:9px;left:10px;padding:4px 9px;border:1px solid #7aeaff;border-radius:18px;background:#031b34eb;color:#f0fbff;font-size:10px;font-weight:900;letter-spacing:.2px}
-.home-page .game-art strong{position:relative;z-index:3;display:block;width:51%;max-width:51%;margin:8px 0 0 auto;color:#f6fcff;font:900 clamp(16px,1.55vw,23px)/.95 var(--display);text-align:center;text-shadow:0 2px 5px #000,0 0 12px #00bfff5a}
-.home-page .game-art em{color:#ffe44f;font-style:normal}
-.home-page .game-body{padding:12px 13px 14px}
-.home-page .game h3{margin:0 0 5px;font:800 19px/1.1 var(--display);color:#f1f9ff}
-.home-page .game p{min-height:35px;margin:0 0 9px;color:#bed4e9;font-size:12px;line-height:1.4}
-.home-page .game-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.home-page .game-actions .btn{padding:8px 12px;border-radius:9px;font-size:11px}
+.home-page .game{position:relative;min-width:0;overflow:hidden;border:1px solid #168fc1;border-radius:15px;background:linear-gradient(155deg,#06345a,#04172d 78%);box-shadow:inset 0 1px #ffffff18,0 8px 22px #0008;transition:transform .18s,border-color .18s}
+.home-page .game:hover{transform:translateY(-3px);border-color:#43edff;box-shadow:0 12px 28px #007dff32}
+.home-page .game-art{position:relative;isolation:isolate;display:flex;align-items:center;justify-content:flex-end;overflow:hidden;height:151px;min-height:151px;padding:9px;background:linear-gradient(140deg,#1d78ac,#0c3155 63%,#041326);text-align:center}
+.home-page .game-wos4 .game-art{background:linear-gradient(140deg,#1d83bb,#0a345b 68%,#04152a)}.home-page .game-cn .game-art{background:linear-gradient(140deg,#dd7941,#8c3541 59%,#251635)}.home-page .game-eu .game-art{background:linear-gradient(140deg,#4b89bd,#193f73 60%,#071832)}.home-page .game-king .game-art{background:linear-gradient(140deg,#d5a15b,#6e4731 58%,#111a2b)}
+.home-page .game-art:before{content:"";position:absolute;inset:0;z-index:0;background:radial-gradient(circle at 27% 18%,#d7f7ff70,transparent 31%),linear-gradient(128deg,transparent 45%,#ffffff17 46%,transparent 70%)}
+.home-page .game-art:after{content:"";position:absolute;inset:auto 0 0;z-index:1;height:24%;background:linear-gradient(0deg,#020b19b8,transparent)}
+.home-page .game-portrait-image{position:absolute;left:0;bottom:0;z-index:2;display:block;width:47%;height:100%;max-width:48%;object-fit:contain;object-position:center bottom;filter:drop-shadow(0 5px 10px #000a)}
+.home-page .game-art span{position:absolute;z-index:4;top:9px;left:10px;padding:4px 9px;border:1px solid #72eaff;border-radius:20px;background:#031a33ef;color:#f2fbff;font-size:10px;font-weight:950}
+.home-page .game-art strong{position:relative;z-index:3;display:block;width:51%;max-width:51%;margin:8px 1px 0 auto;color:#f8fcff;font:950 clamp(17px,1.6vw,23px)/.94 'Barlow Condensed','Arial Narrow',Arial,sans-serif;text-align:center;text-shadow:0 2px 6px #000,0 0 13px #00bfff66}
+.home-page .game-art em{color:#ffe14d;font-style:normal}.home-page .game-body{padding:11px 13px 13px}.home-page .game h3{margin:0 0 5px;color:#f3fbff;font:850 18px/1.12 'Barlow Condensed','Arial Narrow',Arial,sans-serif}
+.home-page .game p{min-height:34px;margin:0 0 9px;color:#bfd5e8;font-size:11px;line-height:1.4}.home-page .game-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.home-page .game-actions .btn{padding:8px 12px;border:1px solid #168bff;border-radius:9px;background:linear-gradient(105deg,#0787ff,#075de0);font-size:11px;font-weight:900;box-shadow:0 0 15px #087cff3b}
 .home-page .game-body .promo{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin:7px 0;padding:7px;border:1px solid #176e9d;border-radius:8px;background:#071e39;font-size:10px}
 .home-page .game-body .promo button{padding:6px 8px;font-size:10px}
 .home-page .game-wos6 .game-art,.home-page .game-universal .game-art,.home-page .game-endless .game-art{height:151px;min-height:151px;justify-content:center}
-.home-page .game-wos6 .game-art span,.home-page .game-universal .game-art span,.home-page .game-endless .game-art span{position:relative;top:auto;left:auto;z-index:2;padding:0;border:0;border-radius:0;background:transparent;font-size:48px}
-.home-page .game-wos6 .game-art strong,.home-page .game-universal .game-art strong,.home-page .game-endless .game-art strong{width:auto;max-width:none;margin:0 0 0 12px;font-size:29px}
-.home-page .extra-hub-section{width:min(1460px,96%);padding:0 0 22px}
-.home-page .extra-hub-section>.section-heading{display:none}
-.home-page .extra-hub-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
-.home-page .extra-hub-card{min-width:0;min-height:66px;display:flex;align-items:center;gap:10px;padding:11px 13px;border:1px solid #13a2d2;border-radius:13px;background:linear-gradient(145deg,#07395e,#04172c 76%);box-shadow:inset 0 1px #ffffff18,0 6px 16px #0005}
-.home-page .extra-hub-card>b{flex:none;color:#1ce1ed;font-size:27px}
-.home-page .extra-hub-card span{min-width:0;flex:1}
-.home-page .extra-hub-card strong,.home-page .extra-hub-card small{display:block;overflow:hidden;text-overflow:ellipsis}
-.home-page .extra-hub-card strong{font-size:12px;color:#f3fbff;white-space:nowrap}
-.home-page .extra-hub-card small{font-size:10px;line-height:1.3;color:#adc9df}
-.home-page .extra-hub-card i{color:#2de5ef;font-size:22px;font-style:normal}
-.home-page .site-footer{margin-top:0;padding:16px 0 11px;border-top:2px solid #10c9ed;background:linear-gradient(90deg,#031a31,#041126 55%,#031a31)}
-.home-page .footer-main{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
-.home-page .footer-brand{display:flex;align-items:center;gap:9px}
-.home-page .footer-brand .hood-logo{width:48px;height:52px}
-.home-page .footer-brand .brand-copy{font-size:22px}
-.home-page .footer-social{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
-.home-page .stay-connected{margin-right:7px;color:#edf8ff;font-size:13px;font-weight:800}
-.home-page .footer-social a{padding:9px 13px;border:1px solid #1c7eaf;border-radius:11px;background:#06213d;color:#f3fbff;font-size:12px;font-weight:800;box-shadow:0 5px 14px #0005}
-.home-page .footer-social a:hover{border-color:#40e9f7;color:#5af0ff}
-.home-page .copyright{display:flex;justify-content:space-between;gap:12px;margin-top:10px;padding-top:8px;border-top:1px solid #15517c;color:#a9bfd6;font-size:10px}
-.home-page .copyright a{color:#36cfff}
+.home-page .game-wos6 .game-art span,.home-page .game-universal .game-art span,.home-page .game-endless .game-art span{position:relative;top:auto;left:auto;z-index:2;padding:0;border:0;border-radius:0;background:transparent;font-size:46px}
+.home-page .game-wos6 .game-art strong,.home-page .game-universal .game-art strong,.home-page .game-endless .game-art strong{width:auto;max-width:none;margin:0 0 0 10px;font-size:27px}
+/* Five remaining shortcut tiles only */
+.home-page .extra-hub-section{width:min(1460px,96%);padding:2px 0 18px}.home-page .extra-hub-section>.section-heading{display:none}
+.home-page .extra-hub-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:11px}
+.home-page .extra-hub-card{min-width:0;min-height:68px;display:flex;align-items:center;gap:9px;padding:10px 12px;border:1px solid #158ebc;border-radius:13px;background:linear-gradient(145deg,#07385b,#04182d 75%);box-shadow:inset 0 1px #ffffff16,0 6px 16px #0006}
+.home-page .extra-hub-card>b{flex:none;color:#20e3ee;font-size:25px}.home-page .extra-hub-card span{min-width:0;flex:1}
+.home-page .extra-hub-card strong,.home-page .extra-hub-card small{display:block;overflow:hidden;text-overflow:ellipsis}.home-page .extra-hub-card strong{color:#f4fbff;font-size:12px;white-space:nowrap}.home-page .extra-hub-card small{color:#b7d1e5;font-size:10px;line-height:1.28}.home-page .extra-hub-card i{color:#32e8f5;font-size:22px;font-style:normal}
+/* footer */
+.home-page .site-footer{margin-top:0;padding:14px 0 10px;border-top:2px solid #0cbfe5;background:linear-gradient(90deg,#031b34,#041226 55%,#031a32)}
+.home-page .footer-main{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}.home-page .footer-brand .hood-logo{width:48px;height:51px}.home-page .footer-brand .brand-copy{font-size:21px}
+.home-page .footer-social{display:flex;align-items:center;gap:9px;flex-wrap:wrap}.home-page .stay-connected{margin-right:7px;color:#eff9ff;font-size:13px;font-weight:900}
+.home-page .footer-social a{padding:9px 13px;border:1px solid #1a82b5;border-radius:11px;background:#06213d;color:#f2fbff;font-size:12px;font-weight:900;box-shadow:0 5px 14px #0005}
+.home-page .copyright{display:flex;justify-content:space-between;gap:12px;margin-top:10px;padding-top:8px;border-top:1px solid #154b72;color:#a9bfd6;font-size:10px}.home-page .copyright a{color:#31d8fb}
+.home-page #website-builder-entry,.home-page #frostAiLauncher,.home-page #developerAiHome,.home-page #frostAiPanel,.home-page #developerAiHomePanel{display:none!important}
 @media(max-width:1100px){
- .home-page .nav{flex-wrap:wrap;gap:8px;padding:7px 0}
- .home-page nav{order:3;width:100%;justify-content:flex-start;overflow-x:auto;padding:4px 0}
- .home-page .hero-castle .hero-inner{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);min-height:250px}
- .home-page .hero-castle .hero-copy h1{font-size:clamp(45px,5.4vw,66px)}
- .home-page .hero-stats{grid-template-columns:repeat(3,minmax(0,1fr))}
- .home-page .hero-stats>div:nth-child(3){border-right:0}
- .home-page .hero-stats>div:nth-child(n+4){border-top:1px solid #147b9d}
- .home-page .game-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
- .home-page .extra-hub-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .home-page .nav{flex-wrap:wrap;gap:8px;padding:7px 0}.home-page nav{order:3;width:100%;justify-content:flex-start;overflow-x:auto;padding:4px 0}
+ .home-page .hero-inner{grid-template-columns:minmax(0,44%) minmax(0,56%);min-height:250px}.home-page .hero-copy{padding-left:16px;padding-right:10px}
+ .home-page .hero-copy h1{font-size:clamp(48px,6vw,66px)}.home-page .hero-copy>p:not(.hero-tagline){font-size:12px}
+ .home-page .hero-stats{grid-template-columns:repeat(3,minmax(0,1fr))}.home-page .hero-stats>div:nth-child(3){border-right:0}.home-page .hero-stats>div:nth-child(n+4){border-top:1px solid #14799a}
+ .home-page .game-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.home-page .extra-hub-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
 @media(max-width:760px){
  .home-page .wrap,.home-page .games-section,.home-page .extra-hub-section{width:92%}
- .home-page .nav{width:94%;min-height:56px;gap:7px}
- .home-page .hood-logo{width:41px;height:44px}
- .home-page .brand-copy{font-size:18px}
- .home-page .nav-actions{margin-left:auto;gap:7px}
- .home-page .home-nav-icon{width:34px;height:34px;font-size:22px}
- .home-page nav{font-size:11px;gap:9px}
- .home-page nav a{padding:6px 3px}
- .home-page nav a.active{padding:7px 12px}
- .home-page .hero-castle .hero-inner{width:100%;min-height:0;padding:20px 4% 0;display:flex;flex-direction:column;align-items:stretch;gap:14px}
- .home-page .hero-castle .hero-copy{width:100%;max-width:none;padding:0 0 3px}
- .home-page .hero-castle .hero-copy h1{font-size:clamp(43px,12vw,55px);line-height:.94;margin:8px 0}
- .home-page .hero-tagline{max-width:100%;margin:7px 0;font-size:12px}
- .home-page .hero-castle .hero-copy>p:not(.hero-tagline){max-width:100%;font-size:12px;line-height:1.4}
- .home-page .hero-castle .hero-copy .actions{gap:8px;margin-top:12px}
- .home-page .hero-castle .hero-copy .actions .btn{min-width:132px;padding:9px 11px;font-size:11px}
- .home-page .hero-castle .hero-figure{position:relative;width:100%;height:auto;aspect-ratio:846/286;flex:none;border-radius:0;mask-image:none!important}
- .home-page .hero-castle .hero-team-image{position:static!important;width:100%!important;height:100%!important;object-fit:cover!important;object-position:center!important}
+ .home-page .nav{width:94%;min-height:58px;gap:7px}.home-page .hood-logo{width:42px;height:46px}.home-page .brand-copy{font-size:19px}
+ .home-page .nav-actions{margin-left:auto;gap:7px}.home-page .home-nav-icon{width:34px;height:34px;font-size:22px}
+ .home-page nav{font-size:11px;gap:9px}.home-page nav a{padding:6px 3px}.home-page nav a.active{padding:7px 12px}
+ .home-page .hero-inner{width:100%;min-height:0;display:flex;flex-direction:column;align-items:stretch;gap:0;padding:18px 4% 0}
+ .home-page .hero-copy{width:100%;max-width:none;padding:0 0 14px}.home-page .hero-kicker{font-size:10px;padding:4px 11px}
+ .home-page .hero-copy h1{font-size:clamp(44px,11vw,58px);line-height:.94;margin:8px 0}.home-page .hero-tagline{max-width:none;margin:7px 0;font-size:11px}
+ .home-page .hero-copy>p:not(.hero-tagline){max-width:none;font-size:11px;line-height:1.4}.home-page .hero-inner .actions{gap:8px;margin-top:12px}
+ .home-page .hero-inner .actions .btn{min-width:127px;padding:9px 10px;font-size:11px}
+ .home-page .hero-figure{position:relative;right:auto;top:auto;align-self:center;width:100%;height:auto;aspect-ratio:725/249;flex:none}
  .home-page .hero-stats{width:92%;grid-template-columns:repeat(2,minmax(0,1fr));margin:0 auto 10px}
- .home-page .hero-stats>div{min-height:52px;padding:7px 9px;border-top:1px solid #147b9d;border-right:1px solid #147b9d}
- .home-page .hero-stats>div:nth-child(even){border-right:0}
- .home-page .hero-stats>div:first-child,.home-page .hero-stats>div:nth-child(2){border-top:0}
- .home-page .hero-stats>div:last-child{grid-column:1/-1;border-right:0}
- .home-page .hero-stats b{font-size:20px}
- .home-page .hero-stats span{font-size:10px}
- .home-page .games-section{padding:12px 0}
- .home-page .game-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
- .home-page .game-art{height:120px;min-height:120px;padding:8px 5px}
- .home-page .game-portrait{width:47%;height:100%}
- .home-page .game-art span{top:7px;left:6px;padding:3px 7px;font-size:8px}
- .home-page .game-art strong{width:52%;max-width:52%;font-size:clamp(13px,3.6vw,18px);line-height:.96}
- .home-page .game-body{padding:9px 8px 11px}
- .home-page .game h3{font-size:15px;line-height:1.15}
- .home-page .game p{min-height:37px;font-size:10px;line-height:1.35}
- .home-page .game-actions .btn{padding:7px 8px;font-size:9px}
- .home-page .game-wos6 .game-art,.home-page .game-universal .game-art,.home-page .game-endless .game-art{height:120px;min-height:120px}
- .home-page .game-wos6 .game-art span,.home-page .game-universal .game-art span,.home-page .game-endless .game-art span{font-size:36px}
- .home-page .game-wos6 .game-art strong,.home-page .game-universal .game-art strong,.home-page .game-endless .game-art strong{font-size:20px}
- .home-page .extra-hub-section{padding-bottom:18px}
- .home-page .extra-hub-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
- .home-page .extra-hub-card{min-height:57px;padding:8px 8px;gap:7px}
- .home-page .extra-hub-card>b{font-size:20px}
- .home-page .extra-hub-card strong{font-size:10px}
- .home-page .extra-hub-card small{font-size:8px}
- .home-page .footer-main{align-items:flex-start}
- .home-page .footer-social{gap:7px}
- .home-page .stay-connected{width:100%;margin:0 0 1px}
- .home-page .footer-social a{padding:8px 9px;font-size:10px}
- .home-page .copyright{font-size:9px}
+ .home-page .hero-stats>div{min-height:51px;padding:7px 8px;border-top:1px solid #14799a;border-right:1px solid #14799a}.home-page .hero-stats>div:nth-child(even){border-right:0}
+ .home-page .hero-stats>div:first-child,.home-page .hero-stats>div:nth-child(2){border-top:0}.home-page .hero-stats>div:nth-child(5){grid-column:1/-1;border-right:0}
+ .home-page .hero-stats b{font-size:19px}.home-page .hero-stats span{font-size:9px}
+ .home-page .games-section{padding:12px 0}.home-page .game-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ .home-page .game-art{height:120px;min-height:120px;padding:7px 5px}.home-page .game-portrait-image{width:47%;height:100%;max-width:48%}
+ .home-page .game-art span{top:7px;left:6px;padding:3px 7px;font-size:8px}.home-page .game-art strong{width:51%;max-width:51%;font-size:clamp(13px,3.4vw,18px);line-height:.95}
+ .home-page .game-body{padding:9px 8px 11px}.home-page .game h3{font-size:15px;line-height:1.15}.home-page .game p{min-height:37px;font-size:10px;line-height:1.35}
+ .home-page .game-actions .btn{padding:7px 8px;font-size:9px}.home-page .game-wos6 .game-art,.home-page .game-universal .game-art,.home-page .game-endless .game-art{height:120px;min-height:120px}
+ .home-page .game-wos6 .game-art span,.home-page .game-universal .game-art span,.home-page .game-endless .game-art span{font-size:35px}.home-page .game-wos6 .game-art strong,.home-page .game-universal .game-art strong,.home-page .game-endless .game-art strong{font-size:20px}
+ .home-page .extra-hub-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.home-page .extra-hub-card{min-height:58px;padding:8px;gap:7px}
+ .home-page .extra-hub-card>b{font-size:19px}.home-page .extra-hub-card strong{font-size:10px}.home-page .extra-hub-card small{font-size:8px}
+ .home-page .footer-main{align-items:flex-start}.home-page .footer-social{gap:7px}.home-page .stay-connected{width:100%;margin:0 0 1px}
+ .home-page .footer-social a{padding:8px 9px;font-size:10px}.home-page .copyright{font-size:9px}
 }
 @media(max-width:390px){
- .home-page .hero-castle .hero-copy h1{font-size:43px}
- .home-page .game-grid{gap:7px}
- .home-page .game-art{height:108px;min-height:108px}
- .home-page .game-art strong{font-size:13px}
- .home-page .game h3{font-size:14px}
- .home-page .game-body{padding:8px 7px}
- .home-page .game-actions .btn{font-size:8px}
+ .home-page .hero-copy h1{font-size:43px}.home-page .game-grid{gap:7px}.home-page .game-art{height:108px;min-height:108px}
+ .home-page .game-art strong{font-size:13px}.home-page .game h3{font-size:14px}.home-page .game-body{padding:8px 7px}.home-page .game-actions .btn{font-size:8px}
 }
-
-/* Keep previously removed floating tools and the builder promo off the public homepage. */
-.home-page #frostAiLauncher,.home-page #developerAiHome,.home-page #frostAiPanel,.home-page #developerAiHomePanel,.home-page #website-builder-entry{display:none!important}
