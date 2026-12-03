@@ -256,3 +256,9 @@ body[data-game] .code-list{gap:7px}
 .home-page .hero-castle .hero-team-image{z-index:1}
 .home-page .game-art .game-portrait{z-index:1}
 @media(max-width:650px){.home-page .hero-castle .hero-figure{opacity:.78!important}.home-page .hero-castle .hero-team-image{height:76%;object-fit:contain;object-position:center bottom}}
+
+/* Emergency layout repair: disable the malformed hero/portrait overlay while rebuilding artwork safely */
+.hero-team-image,.game-portrait{display:none!important}
+.hero-figure{display:none!important}
+.hero-copy{width:100%!important;max-width:720px!important}
+.game-art{isolation:isolate;overflow:hidden}
