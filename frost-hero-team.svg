@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 560">
+<defs>
+ <linearGradient id="ice" x2="0" y2="1"><stop stop-color="#45d8ff" stop-opacity=".0"/><stop offset="1" stop-color="#04162b"/></linearGradient>
+ <linearGradient id="coat" x2="1" y2="1"><stop stop-color="#e9f8ff"/><stop offset=".45" stop-color="#2d8ecb"/><stop offset="1" stop-color="#08284e"/></linearGradient>
+ <linearGradient id="fur" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#9ecde7"/></linearGradient>
+ <filter id="glow"><feGaussianBlur stdDeviation="13"/></filter>
+</defs>
+<circle cx="780" cy="200" r="180" fill="#20bfff" opacity=".15" filter="url(#glow)"/>
+<path d="M360 250 520 35l140 190 140-160 190 230v265H300Z" fill="#0d4572" opacity=".65"/>
+<path d="m510 80 20-45 30 48-20-12-14 15Z" fill="#dffaff"/><path d="m795 100 34-45 38 49-28-13-18 18Z" fill="#e9fbff"/>
+<g opacity=".9" fill="#8bdfff"><path d="M670 60h9v80h-9zM640 94h69v8h-69z"/><path d="M880 80h8v90h-8zM848 112h72v8h-72z"/></g>
+<!-- rear warrior -->
+<g transform="translate(710 115)">
+ <path d="M30 125 0 350h190l-35-225-63-35Z" fill="#173d63" stroke="#c9edff" stroke-width="7"/>
+ <path d="m50 70 40-60 44 60-14 68H61Z" fill="#152c49" stroke="#b8eaff" stroke-width="8"/>
+ <path d="M52 61q37-54 79 0l-8 25H58Z" fill="#f0f8ff"/>
+ <path d="M60 92q34 20 65 0l-5 24q-27 24-55 0Z" fill="#d99b72"/>
+ <path d="M43 146 12 205l45 32 25-67ZM135 145l42 60-44 30-25-65Z" fill="#c9eaff"/>
+ <path d="M84 12 94-40l20 50-20 25Z" fill="#a8f2ff"/>
+</g>
+<!-- red-beard hammer warrior -->
+<g transform="translate(495 145)">
+ <path d="M20 125 0 350h185l-20-225-72-30Z" fill="#653f39" stroke="#f5d9c7" stroke-width="7"/>
+ <path d="M45 72q45-85 91 0l-7 53H53Z" fill="#b45a38" stroke="#f2d9c9" stroke-width="7"/>
+ <path d="M50 95q42 40 84 0l-5 56q-40 56-77 0Z" fill="#a9432d"/>
+ <path d="M45 153 4 215l48 26 30-70ZM137 153l46 62-48 27-28-70Z" fill="#e4c3a5"/>
+ <path d="M5 30 35 5l-7-38 52 3 13 40-25 18Z" fill="#d6e7f3" stroke="#6689a6" stroke-width="8"/>
+ <path d="M-5 0 44-18l28 24-12 20-50 2Z" fill="#879eb3"/>
+</g>
+<!-- central silver-haired chief -->
+<g transform="translate(300 90)">
+ <path d="M5 170 0 460h280l-25-290-120-60Z" fill="url(#coat)" stroke="#d9f7ff" stroke-width="10"/>
+ <path d="M42 120 135 8l100 112-22 93H62Z" fill="#183858" stroke="#f5fcff" stroke-width="12"/>
+ <path d="M42 112q88-130 190 0l-12 44H52Z" fill="url(#fur)"/>
+ <path d="M67 128q68 33 137 0l-5 72q-62 60-126 0Z" fill="#d9a27e"/>
+ <path d="M68 95q65-62 137 0l-5 30q-60 30-127 0Z" fill="#eefaff"/>
+ <path d="M77 150q58 36 115 0l-10 66q-45 42-92 0Z" fill="#dcecf4"/>
+ <path d="M88 155h25M150 155h25" stroke="#183149" stroke-width="9" stroke-linecap="round"/>
+ <path d="M116 192q22 12 43 0" fill="none" stroke="#754a43" stroke-width="6" stroke-linecap="round"/>
+ <path d="M12 198 85 270l-45 68-58-85ZM260 198l-74 72 46 68 58-85Z" fill="url(#fur)" stroke="#c9edff" stroke-width="8"/>
+ <path d="m132 270 20-32 20 32-20 34Z" fill="#35e4ff" stroke="#e3fbff" stroke-width="5"/>
+ <path d="M115 340h60" stroke="#e4faff" stroke-width="8"/>
+</g>
+<!-- woman explorer -->
+<g transform="translate(155 190)">
+ <path d="M0 110 0 330h165l-7-220-78-28Z" fill="#155d91" stroke="#d9f6ff" stroke-width="7"/>
+ <path d="M25 70 78 0l58 70-13 85H40Z" fill="#183c5e" stroke="#f2fbff" stroke-width="9"/>
+ <path d="M27 66q52-78 104 0l-6 25H34Z" fill="#f3fbff"/>
+ <path d="M43 98q35 22 70 0l-3 44q-31 33-64 0Z" fill="#e4ad8e"/>
+ <path d="M44 91q31-33 69 0" stroke="#f4f8ff" stroke-width="15" fill="none"/>
+ <path d="M24 135 0 198l42 25 30-70ZM133 135l30 63-43 25-26-70Z" fill="#d9f1ff"/>
+ <path d="M60 190h34" stroke="#102e4b" stroke-width="6"/>
+</g>
+<!-- polar bear -->
+<g transform="translate(40 325)">
+ <ellipse cx="120" cy="110" rx="122" ry="86" fill="url(#fur)" stroke="#a9d4e9" stroke-width="8"/>
+ <circle cx="48" cy="38" r="32" fill="#f8fdff"/><circle cx="170" cy="37" r="32" fill="#f8fdff"/>
+ <ellipse cx="112" cy="40" rx="92" ry="80" fill="#f7fdff" stroke="#b5d8eb" stroke-width="7"/>
+ <ellipse cx="114" cy="73" rx="46" ry="29" fill="#dcebf3"/>
+ <circle cx="82" cy="37" r="7" fill="#122c42"/><circle cx="145" cy="37" r="7" fill="#122c42"/>
+ <ellipse cx="114" cy="65" rx="13" ry="9" fill="#1d3446"/>
+ <path d="M104 83q11 12 22 0" fill="none" stroke="#5b7180" stroke-width="5" stroke-linecap="round"/>
+ <path d="M40 126q82 36 166 0" fill="none" stroke="#76552d" stroke-width="17"/>
+ <rect x="95" y="112" width="36" height="35" rx="6" fill="#d8a34c" stroke="#fff1bd" stroke-width="5"/>
+</g>
+<!-- small goggle scout -->
+<g transform="translate(890 275)">
+ <path d="M0 90 0 270h135L130 90 65 62Z" fill="#986a35" stroke="#e5f4ff" stroke-width="7"/>
+ <circle cx="65" cy="40" r="53" fill="#dca47d" stroke="#f4fbff" stroke-width="7"/>
+ <path d="M14 30q50-76 102 0l-8 15H20Z" fill="#a8d9ed"/>
+ <circle cx="45" cy="36" r="15" fill="#102d46" stroke="#f7d57e" stroke-width="7"/><circle cx="86" cy="36" r="15" fill="#102d46" stroke="#f7d57e" stroke-width="7"/>
+ <path d="M60 40h12" stroke="#f7d57e" stroke-width="7"/>
+ <path d="M15 120 0 170l35 18 24-56ZM116 120l22 50-35 18-22-56Z" fill="#e8f7ff"/>
+</g>
+<path d="M0 505q260-90 520 0t580-15v70H0Z" fill="url(#ice)"/>
+</svg>
