@@ -107,3 +107,83 @@ body.home-page{margin:0;background:#020b18;color:#f2faff;font-family:Inter,Arial
  .home-page .hero-copy h1{font-size:43px}.home-page .game-grid{gap:7px}.home-page .game-art{height:108px;min-height:108px}
  .home-page .game-art strong{font-size:13px}.home-page .game h3{font-size:14px}.home-page .game-body{padding:8px 7px}.home-page .game-actions .btn{font-size:8px}
 }
+
+/* Hero artwork integrity fix — keep every slice and every character visible. */
+.home-page .hero-castle .hero-figure{
+  width:100%;
+  min-width:0;
+  min-height:0;
+  opacity:1;
+  mask-image:none !important;
+  -webkit-mask-image:none !important;
+  overflow:hidden;
+  background:#062344;
+}
+.home-page .hero-castle .hero-image-slices{
+  position:absolute;
+  inset:0;
+  display:grid;
+  grid-template-columns:repeat(5,minmax(0,1fr));
+  grid-template-rows:minmax(0,1fr);
+  gap:0;
+  width:100%;
+  height:100%;
+  overflow:hidden;
+}
+.home-page .hero-castle .hero-image-slices img{
+  display:block;
+  width:100%;
+  height:100%;
+  min-width:0;
+  min-height:0;
+  object-fit:fill;
+  object-position:center;
+}
+
+/* Tablets: place the full five-panel scene below the copy instead of
+   compressing it into a narrow side column. */
+@media(max-width:1100px){
+  .home-page .hero-inner{
+    width:min(1460px,96%);
+    display:flex;
+    flex-direction:column;
+    align-items:stretch;
+    gap:0;
+    min-height:0;
+    padding:22px 2% 0;
+  }
+  .home-page .hero-copy{
+    width:100%;
+    max-width:none;
+    padding:0 0 15px;
+  }
+  .home-page .hero-figure{
+    position:relative;
+    inset:auto;
+    align-self:stretch;
+    flex:none;
+    width:100%;
+    height:auto;
+    aspect-ratio:725/249;
+  }
+}
+@media(max-width:760px){
+  .home-page .hero-inner{
+    width:100%;
+    min-height:0;
+    padding:18px 4% 0;
+  }
+  .home-page .hero-copy{
+    width:100%;
+    max-width:none;
+    padding:0 0 14px;
+  }
+  .home-page .hero-figure{
+    align-self:stretch;
+    width:100%;
+    height:auto;
+    min-height:0;
+    aspect-ratio:725/249;
+    flex:none;
+  }
+}
