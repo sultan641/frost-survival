@@ -293,3 +293,189 @@ body.home-page{margin:0;background:#020b18;color:#f2faff;font-family:Inter,Arial
     flex:none;
   }
 }
+
+/* FINAL HOMEPAGE IMAGE + RESPONSIVE REPAIR
+   Replaces all legacy SVG background layers with one true full-width panorama. */
+.home-page .hero-castle{
+  width:100%!important;
+  overflow:hidden!important;
+  isolation:isolate;
+  background:#031327!important;
+}
+.home-page .hero-castle:before{
+  content:none!important;
+  display:none!important;
+  background:none!important;
+}
+.home-page .hero-castle .hero-backdrop{
+  display:none!important;
+  background:none!important;
+}
+.home-page .hero-castle .hero-inner{
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:stretch!important;
+  gap:0!important;
+  width:100%!important;
+  max-width:none!important;
+  min-height:0!important;
+  height:auto!important;
+  padding:0!important;
+  margin:0!important;
+}
+.home-page .hero-castle .hero-copy{
+  order:1;
+  position:relative!important;
+  inset:auto!important;
+  align-self:stretch!important;
+  width:min(1400px,94%)!important;
+  max-width:1400px!important;
+  min-height:0!important;
+  margin:0 auto!important;
+  padding:24px 0 18px!important;
+  background:none!important;
+}
+.home-page .hero-castle .hero-copy h1{
+  margin:9px 0!important;
+  font-size:clamp(44px,6.3vw,88px)!important;
+  line-height:.96!important;
+}
+.home-page .hero-castle .hero-copy>p:not(.hero-tagline){
+  max-width:720px!important;
+}
+.home-page .hero-castle .hero-figure{
+  order:2;
+  position:relative!important;
+  inset:auto!important;
+  align-self:stretch!important;
+  display:block!important;
+  width:100%!important;
+  height:auto!important;
+  min-height:0!important;
+  max-height:none!important;
+  aspect-ratio:1400/467!important;
+  flex:none!important;
+  margin:0!important;
+  padding:0!important;
+  overflow:hidden!important;
+  opacity:1!important;
+  filter:none!important;
+  background:#062344!important;
+  mask:none!important;
+  mask-image:none!important;
+  -webkit-mask:none!important;
+  -webkit-mask-image:none!important;
+}
+.home-page .hero-castle .hero-image-slices{display:none!important}
+.home-page .hero-panorama{
+  position:absolute!important;
+  inset:0!important;
+  display:block!important;
+  width:100%!important;
+  height:100%!important;
+  max-width:none!important;
+  min-width:0!important;
+  object-fit:fill!important;
+  object-position:center!important;
+  border:0!important;
+}
+.home-page .hero-castle .hero-stats{
+  width:min(1400px,94%)!important;
+  max-width:1400px!important;
+  margin:0 auto 14px!important;
+  grid-template-columns:repeat(5,minmax(0,1fr))!important;
+  overflow:hidden!important;
+}
+.home-page .hero-castle .hero-stats>div{
+  min-width:0!important;
+}
+.home-page .games-section{
+  width:min(1460px,96%)!important;
+  max-width:1460px!important;
+  margin-inline:auto!important;
+}
+.home-page .game-art{
+  background-image:none!important;
+  background-color:#082747!important;
+  background-size:auto!important;
+  background-position:center!important;
+  background-repeat:no-repeat!important;
+}
+.home-page .game-art:before{
+  background:linear-gradient(90deg,#03132625,transparent 55%)!important;
+}
+.home-page .game-art:after{
+  background:linear-gradient(0deg,#020b19c9,transparent 70%)!important;
+}
+.home-page .game-portrait-image{
+  position:absolute!important;
+  left:0!important;
+  bottom:0!important;
+  z-index:2!important;
+  display:block!important;
+  width:47%!important;
+  height:100%!important;
+  max-width:48%!important;
+  object-fit:cover!important;
+  object-position:center 38%!important;
+  filter:drop-shadow(0 5px 10px #0009)!important;
+}
+.home-page .game-portrait-image.hero-crop-1{object-position:0% 38%!important}
+.home-page .game-portrait-image.hero-crop-2{object-position:10% 38%!important}
+.home-page .game-portrait-image.hero-crop-3{object-position:18% 38%!important}
+.home-page .game-portrait-image.hero-crop-5{object-position:45% 38%!important}
+.home-page .game-portrait-image.hero-crop-6{object-position:62% 38%!important}
+.home-page .game-portrait-image.hero-crop-7{object-position:78% 38%!important}
+.home-page .game-portrait-image.hero-crop-8{object-position:98% 38%!important}
+.home-page .game-art strong{
+  position:relative!important;
+  z-index:4!important;
+  width:51%!important;
+  max-width:51%!important;
+  margin:8px 1px 0 auto!important;
+  text-align:center!important;
+  overflow-wrap:anywhere;
+}
+.home-page .game-wos6 .game-art,.home-page .game-universal .game-art,.home-page .game-endless .game-art{
+  justify-content:flex-end!important;
+}
+@media(max-width:1100px){
+  .home-page .hero-castle .hero-stats{
+    grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  }
+  .home-page .hero-castle .hero-stats>div:nth-child(3){border-right:0!important}
+  .home-page .hero-castle .hero-stats>div:nth-child(n+4){border-top:1px solid #14799a!important}
+}
+@media(max-width:760px){
+  .home-page .hero-castle .hero-copy{
+    width:92%!important;
+    padding:20px 0 14px!important;
+  }
+  .home-page .hero-castle .hero-copy h1{font-size:clamp(42px,10vw,58px)!important}
+  .home-page .hero-castle .hero-tagline{font-size:12px!important}
+  .home-page .hero-castle .hero-figure{
+    width:100%!important;
+    aspect-ratio:1400/467!important;
+  }
+  .home-page .hero-castle .hero-stats{
+    width:92%!important;
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  }
+  .home-page .hero-castle .hero-stats>div{
+    min-height:54px!important;
+    padding:7px 8px!important;
+    border-top:1px solid #14799a!important;
+    border-right:1px solid #14799a!important;
+  }
+  .home-page .hero-castle .hero-stats>div:nth-child(even){border-right:0!important}
+  .home-page .hero-castle .hero-stats>div:first-child,
+  .home-page .hero-castle .hero-stats>div:nth-child(2){border-top:0!important}
+  .home-page .hero-castle .hero-stats>div:nth-child(5){grid-column:1/-1!important;border-right:0!important}
+  .home-page .game-art{height:136px!important;min-height:136px!important}
+  .home-page .game-portrait-image{width:47%!important;height:100%!important}
+  .home-page .game-art strong{font-size:clamp(14px,3.5vw,19px)!important}
+}
+@media(max-width:390px){
+  .home-page .game-art{height:126px!important;min-height:126px!important}
+  .home-page .game-body{padding:8px 7px 10px!important}
+}
