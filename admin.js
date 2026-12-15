@@ -1462,7 +1462,7 @@ https://discord.gg/NvVr9JpE4h
 🌐 Official Website:
 https://frostsurvival.com/
 
-Subscribe and stay connected with Frost Survival! ❤️
+Subscribe and stay connected with Frost Survival! ❤️</textarea>
         </details>
         <div class="ytm-actions" style="margin-top:10px">
           <button id="youtubePostCommentBtn" onclick="postYoutubeComments()">Post to selected</button>
@@ -1470,6 +1470,20 @@ Subscribe and stay connected with Frost Survival! ❤️
         </div>
         <div id="youtubePostCommentProgress" class="admin-record" aria-live="polite" style="margin-top:10px;display:none"></div>
         <div id="youtubeBatchResults" class="admin-section" aria-live="polite"></div>
+      </section>
+
+      <section class="ytm-card" id="youtubeCommentManager">
+        <strong>💬 YouTube Comments Manager</strong>
+        <p class="ytm-muted">Scan comments and replies on your channel's videos, see how many old Discord invites were found, then select which comments to update.</p>
+        <div class="ytm-actions">
+          <button id="youtubeScanCommentsBtn" type="button" onclick="scanYoutubeDiscordComments()">Scan all channel comments</button>
+          <button type="button" class="secondary" onclick="selectAllYoutubeComments(true)">Select all</button>
+          <button type="button" class="secondary" onclick="selectAllYoutubeComments(false)">Select none</button>
+          <button type="button" onclick="replaceSelectedYoutubeComments()">Replace old Discord links</button>
+        </div>
+        <p class="ytm-muted">New Discord invite: <code>https://discord.gg/NvVr9JpE4h</code></p>
+        <div id="youtubeCommentEditProgress" class="admin-record" aria-live="polite" style="margin-top:10px;display:none"></div>
+        <div id="youtubeCommentResults"></div>
       </section>
 
       <section class="ytm-card">
@@ -1498,9 +1512,7 @@ Subscribe and stay connected with Frost Survival! ❤️
         <label>Detected links</label>
         <select id="youtubeDetectedLink"><option value="">Choose a link to inspect</option>${(scan.uniqueLinks || []).map(link => '<option value="' + safe(link) + '">' + safe(link) + '</option>').join("")}</select>
         <hr>
-        <button id="youtubeScanCommentsBtn" class="secondary" onclick="scanYoutubeDiscordComments()">Scan existing channel comments</button>
-        <div id="youtubeCommentEditProgress" class="admin-record" aria-live="polite" style="margin-top:10px;display:none"></div>
-        <div id="youtubeCommentResults"></div>
+        <p class="ytm-muted">Comment editing is available in the YouTube Comments Manager above.</p>
         <hr>
         <label>Replace entire description (use carefully)</label>
         <textarea id="youtubeBulkDescription" rows="5" placeholder="Enter the complete description"></textarea>
