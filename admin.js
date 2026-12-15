@@ -1473,17 +1473,20 @@ Subscribe and stay connected with Frost Survival! ❤️</textarea>
       </section>
 
       <section class="ytm-card" id="youtubeCommentManager">
-        <strong>💬 YouTube Comments Manager</strong>
-        <p class="ytm-muted">Scan comments and replies on your channel's videos, see how many old Discord invites were found, then select which comments to update.</p>
+        <strong>💬 Discord Link Replacer — YouTube Comments</strong>
+        <p class="ytm-muted">One simple process: scan comments, review the old links found, enter the replacement invite, then replace all editable comments in one run.</p>
         <div class="ytm-actions">
-          <button id="youtubeScanCommentsBtn" type="button" onclick="scanYoutubeDiscordComments()">Scan all channel comments</button>
-          <button type="button" class="secondary" onclick="selectAllYoutubeComments(true)">Select all</button>
-          <button type="button" class="secondary" onclick="selectAllYoutubeComments(false)">Select none</button>
-          <button type="button" onclick="replaceSelectedYoutubeComments()">Replace old Discord links</button>
+          <button id="youtubeScanCommentsBtn" type="button" onclick="scanYoutubeDiscordComments()">1. Scan all channel comments</button>
         </div>
-        <p class="ytm-muted">New Discord invite: <code>https://discord.gg/NvVr9JpE4h</code></p>
+        <div id="youtubeCommentResults" style="margin-top:12px"></div>
+        <div id="youtubeCommentReplaceControls" hidden style="margin-top:14px">
+          <label for="youtubeCommentNewLink"><strong>2. New Discord invite link</strong></label>
+          <input id="youtubeCommentNewLink" type="url" value="https://discord.gg/NvVr9JpE4h" placeholder="https://discord.gg/your-new-invite">
+          <div class="ytm-actions" style="margin-top:10px">
+            <button id="youtubeReplaceAllCommentsBtn" type="button" onclick="replaceAllYoutubeDiscordComments()">3. Replace all found links</button>
+          </div>
+        </div>
         <div id="youtubeCommentEditProgress" class="admin-record" aria-live="polite" style="margin-top:10px;display:none"></div>
-        <div id="youtubeCommentResults"></div>
       </section>
 
       <section class="ytm-card">
@@ -1731,8 +1734,12 @@ async function applyYoutubeLinkFix() {
 let youtubeCommentMatches = [];
 async function scanYoutubeDiscordComments() {
   const button = $("youtubeScanCommentsBtn"), area = $("youtubeCommentResults");
+  const controls = $("youtubeCommentReplaceControls");
   if (button) button.disabled = true;
-  if (area) area.textContent = "Scanning channel comments and replies…";
+  if (controls) controls.hidden = true;
+  if (area) area.textContent = "Scanning all channel comments and replies…";
+  const progress = $("youtubeCommentEditProgress");
+  if (progress) { progress.style.display = "none"; progress.textContent = ""; }
   try {
     const all = [];
     let pageToken = "", pages = 0;
@@ -1741,10 +1748,11 @@ async function scanYoutubeDiscordComments() {
       all.push(...(page.comments || []));
       pageToken = page.nextPageToken || "";
       pages++;
-      if (area) area.textContent = "Scanning comments… " + all.length + " Discord-link comments found (" + pages + " pages).";
+      if (area) area.textContent = "Scanning… " + all.length + " comments containing Discord links found so far.";
     } while (pageToken);
     youtubeCommentMatches = all.filter(c => c.text);
     renderYoutubeDiscordComments();
+    if (controls) controls.hidden = youtubeCommentMatches.length === 0;
   } catch (e) {
     if (area) area.textContent = "Comment scan failed: " + e.message;
   } finally { if (button) button.disabled = false; }
@@ -1752,26 +1760,39 @@ async function scanYoutubeDiscordComments() {
 function renderYoutubeDiscordComments() {
   const area = $("youtubeCommentResults");
   if (!area) return;
-  area.innerHTML = '<h4>Discord links found in comments: ' + youtubeCommentMatches.length + '</h4>' +
-    (youtubeCommentMatches.length ? '<p>Select the comments you want to update. Comments without editable original text are not included.</p><div class="actions"><button type="button" class="secondary" onclick="selectAllYoutubeComments(true)">Select all</button><button type="button" class="secondary" onclick="selectAllYoutubeComments(false)">Select none</button><button type="button" onclick="replaceSelectedYoutubeComments()">Replace selected comment links</button></div>' +
-      youtubeCommentMatches.map((c,i) => '<div class="admin-record"><label><input type="checkbox" class="youtube-comment-choice" value="' + i + '" checked style="width:auto"> <strong>' + safe(c.videoId || "Channel comment") + '</strong></label><p style="white-space:pre-wrap">' + safe(c.text) + '</p></div>').join("") : '<p>No editable Discord invite links were found in the comments returned by YouTube.</p>');
+  const count = youtubeCommentMatches.length;
+  area.innerHTML = '<div class="ytm-stat"><strong>' + count + '</strong><span class="ytm-muted">Editable comments containing Discord links</span></div>' +
+    (count ? '<p class="ytm-muted">Review the original comments below. Only comments posted by your connected channel can be edited. Replies are included when returned by YouTube.</p><details style="margin-top:10px"><summary>Preview found comments (' + count + ')</summary>' +
+      youtubeCommentMatches.map(c => '<div class="admin-record"><strong>' + safe(c.videoId || "Channel comment") + '</strong><p style="white-space:pre-wrap;overflow-wrap:anywhere">' + safe(c.text) + '</p></div>').join("") +
+      '</details>' : '<p>No editable Discord invite links were found. Scan completed.');
 }
-function selectAllYoutubeComments(checked) {
-  document.querySelectorAll(".youtube-comment-choice").forEach(el => { el.checked = checked; });
-}
-async function replaceSelectedYoutubeComments() {
-  const indexes=Array.from(document.querySelectorAll(".youtube-comment-choice:checked")).map(el=>Number(el.value));
-  if(!indexes.length)return status("Select at least one comment.");
-  const selected=indexes.map(i=>youtubeCommentMatches[i]).filter(Boolean);
-  if(!confirm("Replace Discord invite links in "+selected.length+" selected comments? Only comments you own can be edited."))return;
-  const area=$("youtubeCommentEditProgress");if(area)area.style.display="block";let done=0,failed=[];const totalBatches=Math.ceil(selected.length/50);
-  for(let i=0;i<selected.length;i+=50){
-    const batch=selected.slice(i,i+50),percent=Math.round(i/selected.length*100);
-    if(area)area.innerHTML='<h4>Existing comment link replacement progress</h4><p>Completed: '+done+' · Failed: '+failed.length+' · Remaining: '+(selected.length-i)+' comments</p><div style="height:12px;background:#18334d;border-radius:8px;overflow:hidden"><div style="height:100%;width:'+percent+'%;background:#1685ff"></div></div><p>Batch '+(Math.floor(i/50)+1)+' of '+totalBatches+' running…</p>';
-    try{const result=await youtubeLinkRequest("replace-comments",{comments:batch});done+=result.succeeded?.length||0;failed.push(...(result.failed||[]));}
-    catch(e){failed.push(...batch.map(c=>({id:c.id,error:e.message})));}
+async function replaceAllYoutubeDiscordComments() {
+  const newLink = $("youtubeCommentNewLink")?.value.trim();
+  if (!/^https:\/\/discord\.gg\/[A-Za-z0-9_-]+$/i.test(newLink || "")) {
+    return status("Enter a valid invite in this format: https://discord.gg/your-invite");
   }
-  if(area)area.innerHTML='<h4>Existing comment link replacement — complete</h4><p><strong>Updated:</strong> '+done+' · <strong>Not updated:</strong> '+failed.length+' · <strong>Remaining:</strong> 0</p><div style="height:12px;background:#18334d;border-radius:8px;overflow:hidden"><div style="height:100%;width:100%;background:#1685ff"></div></div>'+(failed.length?'<details open><summary>Comments not updated</summary>'+failed.map(f=>'<p>'+safe(f.id)+' — '+safe(f.error)+'</p>').join('')+'</details>':'<p>All selected comments updated.</p>');
+  if (!youtubeCommentMatches.length) return status("Scan comments first.");
+  if (!confirm("Replace every Discord invite link in all " + youtubeCommentMatches.length + " editable comments with " + newLink + "? Other comment text will be preserved.")) return;
+  const button = $("youtubeReplaceAllCommentsBtn");
+  const area = $("youtubeCommentEditProgress");
+  if (button) button.disabled = true;
+  if (area) area.style.display = "block";
+  let done = 0, failed = [];
+  const total = youtubeCommentMatches.length;
+  const totalBatches = Math.ceil(total / 50);
+  for (let i = 0; i < total; i += 50) {
+    const batch = youtubeCommentMatches.slice(i, i + 50);
+    if (area) area.innerHTML = '<h4>Replacing Discord links…</h4><p>Updated: ' + done + ' · Failed: ' + failed.length + ' · Remaining: ' + (total - i) + '</p><div style="height:10px;background:#18334d;border-radius:8px;overflow:hidden"><div style="height:100%;width:' + Math.round(i / total * 100) + '%;background:#1685ff"></div></div><p>Batch ' + (Math.floor(i / 50) + 1) + ' of ' + totalBatches + '</p>';
+    try {
+      const result = await youtubeLinkRequest("replace-comments", { comments: batch, newLink });
+      done += result.succeeded?.length || 0;
+      failed.push(...(result.failed || []));
+    } catch (e) {
+      failed.push(...batch.map(c => ({ id: c.id, error: e.message })));
+    }
+  }
+  if (area) area.innerHTML = '<h4>Replacement finished</h4><p><strong>Updated:</strong> ' + done + ' · <strong>Failed:</strong> ' + failed.length + ' · <strong>Total:</strong> ' + total + '</p><div style="height:10px;background:#18334d;border-radius:8px;overflow:hidden"><div style="height:100%;width:100%;background:#1685ff"></div></div>' + (failed.length ? '<details open><summary>View failed comments (' + failed.length + ')</summary>' + failed.map(f => '<p>' + safe(f.id) + ' — ' + safe(f.error) + '</p>').join("") + '</details>' : '<p>All editable comments were updated successfully.</p>');
+  if (button) button.disabled = false;
   await scanYoutubeDiscordComments();
 }
 const youtubeGenericJobs = {};
