@@ -1509,6 +1509,18 @@ Subscribe and stay connected with Frost Survival! ❤️</textarea>
         <p class="ytm-muted" id="youtubeVideoCount" style="margin-bottom:0">Showing ${Math.min(videos.length, youtubeVisibleVideoCount)} of ${videos.length} videos. Select all includes every video.</p>
       </section>
 
+      <section class="ytm-card" id="youtubeDescriptionManager">
+        <strong>📝 Description Link Replacer</strong>
+        <p class="ytm-muted">Scan channel descriptions, enter old links and their replacements (one per line), preview, then update all matching descriptions. Existing text is preserved.</p>
+        <div class="ytm-actions"><button type="button" onclick="scanYoutubeDescriptionLinks()">1. Scan descriptions for old links</button></div>
+        <div id="youtubeDescriptionScanSummary" class="admin-record">Run Load All Channel Videos first.</div>
+        <label>Old links to find (one per line)</label><textarea id="youtubeDescriptionOldLinks" rows="3" placeholder="https://discord.gg/oldInvite"></textarea>
+        <label>Replacement links (same order, one per line)</label><textarea id="youtubeDescriptionNewLinks" rows="3" placeholder="https://discord.gg/NvVr9JpE4h"></textarea>
+        <p class="ytm-muted">Each old link is replaced by the new link on the same line. Leave old links empty to append the new links to descriptions.</p>
+        <div class="ytm-actions"><button type="button" onclick="previewYoutubeDescriptionChanges()">2. Preview changes</button><button type="button" onclick="startYoutubeDescriptionReplacement()">3. Replace links in matching descriptions</button><button type="button" class="secondary" onclick="resumeYoutubeDescriptionReplacement()">Resume remaining</button></div>
+        <div id="youtubeDescriptionPreview"></div><div id="youtubeDescriptionTaskProgress" class="admin-record" aria-live="polite"></div>
+      </section>
+      <section class="ytm-card" id="youtubeOverallHistory"><strong>📚 Overall YouTube History</strong><p class="ytm-muted">Description edits, comment link replacements, promotional comments and link-fixer tasks with completed, failed and remaining counts.</p><div id="youtubeOverallHistoryList"></div></section>
       <details class="ytm-card">
         <summary><strong>Advanced tools — descriptions & link audit</strong></summary>
         <p class="ytm-muted">Replace old Discord invites without changing other description text.</p>
@@ -1727,6 +1739,66 @@ async function applyYoutubeLinkFix() {
   await processNextYoutubeLinkBatch();
 }
 
+// Description replacement jobs and a shared activity history.
+const YT_DESCRIPTION_JOB_KEY="frost_youtube_description_job_v1";
+const YT_OVERALL_HISTORY_KEY="frost_youtube_overall_history_v1";
+let youtubeDescriptionJob=(()=>{try{return JSON.parse(localStorage.getItem(YT_DESCRIPTION_JOB_KEY)||"null")}catch(_){return null}})();
+let youtubeOverallHistory=(()=>{try{return JSON.parse(localStorage.getItem(YT_OVERALL_HISTORY_KEY)||"[]")}catch(_){return []}})();
+let youtubeDescriptionMatches=[];
+function persistYoutubeOverallHistory(){try{localStorage.setItem(YT_OVERALL_HISTORY_KEY,JSON.stringify(youtubeOverallHistory.slice(0,30)))}catch(_){}}
+function upsertYoutubeOverallHistory(item){const record={...item,updatedAt:new Date().toISOString()};const i=youtubeOverallHistory.findIndex(x=>x.id===record.id);if(i>=0)youtubeOverallHistory[i]=record;else youtubeOverallHistory.unshift(record);youtubeOverallHistory=youtubeOverallHistory.slice(0,30);persistYoutubeOverallHistory();renderYoutubeOverallHistory()}
+function renderYoutubeOverallHistory(){
+ const area=$("youtubeOverallHistoryList");if(!area)return;
+ const comments=(youtubeCommentHistory||[]).map(h=>({id:"comment-"+h.jobId,type:"Comment link replacement",updatedAt:h.updatedAt||h.createdAt,status:h.status,scanned:h.scanned,completed:h.updated,failed:h.failed,remaining:h.remaining,detail:"New invite: "+(h.newLink||"not set"),action:'<button type="button" onclick="loadYoutubeCommentHistoryTask('+JSON.stringify(h.jobId)+')">Open / edit / resume</button>'}));
+ const entries=[...youtubeOverallHistory,...comments].sort((a,b)=>new Date(b.updatedAt||0)-new Date(a.updatedAt||0)).slice(0,30);
+ area.innerHTML=entries.length?entries.map(h=>'<div class="admin-record"><strong>'+safe(h.type)+'</strong><p>'+safe(new Date(h.updatedAt).toLocaleString())+' · '+safe(h.status||"Saved")+'</p><p>Scanned: '+Number(h.scanned||0)+' · Completed: '+Number(h.completed||0)+' · Failed: '+Number(h.failed||0)+' · Remaining: '+Number(h.remaining||0)+'</p><p>'+safe(h.detail||"")+'</p>'+(h.action||"")+'</div>').join(""):'<p class="ytm-muted">No previous YouTube tasks yet.</p>';
+}
+function saveYoutubeDescriptionJob(){const j=youtubeDescriptionJob;if(!j)return;try{localStorage.setItem(YT_DESCRIPTION_JOB_KEY,JSON.stringify(j))}catch(_){}upsertYoutubeOverallHistory({id:j.id,type:"Description link replacement",status:j.status,scanned:j.items.length,completed:j.completed.length,failed:j.failed.length,remaining:j.pending.length,detail:"Old: "+j.oldLinks.join(", ")+" · New: "+j.newLinks.join(", ")})}
+function getYoutubeDescriptionPlan(){
+ const oldLinks=($("youtubeDescriptionOldLinks")?.value||"").split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
+ const newLinks=($("youtubeDescriptionNewLinks")?.value||"").split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
+ if(!newLinks.length)throw new Error("Enter at least one replacement link.");
+ if(oldLinks.length&&oldLinks.length!==newLinks.length)throw new Error("Enter the same number of old and new links in matching order.");
+ if([...oldLinks,...newLinks].some(x=>!/^https?:\/\//i.test(x)))throw new Error("Every link must start with http:// or https://.");
+ return {oldLinks,newLinks};
+}
+function buildYoutubeDescriptionReplacement(desc,plan){let out=String(desc||"");if(plan.oldLinks.length)plan.oldLinks.forEach((old,i)=>out=out.split(old).join(plan.newLinks[i]));else{const add=plan.newLinks.filter(x=>!out.includes(x));if(add.length)out=out.trimEnd()+"\n\n"+add.join("\n")}return out}
+function scanYoutubeDescriptionLinks(){
+ const videos=youtubeLinkScan?.videos||[];if(!videos.length)return status("First run Load All Channel Videos.");
+ const old=($("youtubeDescriptionOldLinks")?.value||"").split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
+ youtubeDescriptionMatches=videos.filter(v=>String(v.description||"").trim()&&(!old.length||old.some(x=>String(v.description).includes(x))));
+ const box=$("youtubeDescriptionScanSummary");if(box)box.textContent="Scanned "+videos.length+" descriptions · "+youtubeDescriptionMatches.length+" matches found.";return youtubeDescriptionMatches;
+}
+function previewYoutubeDescriptionChanges(){
+ try{const plan=getYoutubeDescriptionPlan();const videos=youtubeLinkScan?.videos||[];if(!videos.length)throw new Error("Load all channel videos first.");
+ const matches=videos.filter(v=>plan.oldLinks.length?plan.oldLinks.some(x=>String(v.description||"").includes(x)):plan.newLinks.some(x=>!String(v.description||"").includes(x)));
+ youtubeDescriptionMatches=matches;const box=$("youtubeDescriptionPreview");if(box)box.innerHTML='<strong>'+matches.length+' descriptions will change.</strong>'+matches.slice(0,4).map(v=>'<div class="admin-record"><strong>'+safe(v.title)+'</strong><p>Before</p><pre style="white-space:pre-wrap">'+safe(v.description||"")+'</pre><p>After</p><pre style="white-space:pre-wrap">'+safe(buildYoutubeDescriptionReplacement(v.description,plan))+'</pre></div>').join("");return matches;
+ }catch(e){status(e.message);return []}
+}
+async function startYoutubeDescriptionReplacement(){
+ let plan;try{plan=getYoutubeDescriptionPlan()}catch(e){return status(e.message)}
+ const matches=previewYoutubeDescriptionChanges();if(!matches.length)return status("No descriptions need updating.");
+ if(!confirm("Update "+matches.length+" descriptions? Other description text will be preserved."))return;
+ youtubeDescriptionJob={id:"description-"+Date.now(),status:"In progress",oldLinks:plan.oldLinks,newLinks:plan.newLinks,items:matches.map(v=>({id:v.id,title:v.title,description:buildYoutubeDescriptionReplacement(v.description,plan)})),pending:[],completed:[],failed:[]};
+ youtubeDescriptionJob.pending=[...youtubeDescriptionJob.items];saveYoutubeDescriptionJob();await processYoutubeDescriptionJob();
+}
+async function processYoutubeDescriptionJob(){
+ const j=youtubeDescriptionJob;if(!j||j.processing||!j.pending.length)return;j.processing=true;
+ const controls=document.querySelectorAll("#youtubeDescriptionManager button");controls.forEach(b=>b.disabled=true);
+ const area=$("youtubeDescriptionTaskProgress");
+ try{while(j.pending.length){
+  const item=j.pending[0];
+  try{const result=await youtubeLinkRequest("update-description",{videoId:item.id,description:item.description});if(result.failed?.length)throw new Error(result.failed[0].error||"Update not confirmed.");
+   j.completed.push({id:item.id,title:item.title});j.pending.shift();j.failed=j.failed.filter(x=>x.id!==item.id);
+  }catch(e){j.failed.push({id:item.id,title:item.title,error:e.message||String(e)});j.pending.shift();if(/quotaExceeded|quota.*exceed|HTTP 403|403/i.test(e.message||"")){j.pending.unshift(item);j.status="Paused — YouTube quota/error";saveYoutubeDescriptionJob();break}}
+  saveYoutubeDescriptionJob();if(area)area.textContent="Completed: "+j.completed.length+" · Failed: "+j.failed.length+" · Remaining: "+j.pending.length;
+ }
+ if(j.pending.length)j.status=j.status.startsWith("Paused")?j.status:"Paused — remaining work saved";else j.status=j.failed.length?"Finished — failures need review":"Completed";
+ saveYoutubeDescriptionJob();if(area)area.innerHTML='<strong>'+safe(j.status)+'</strong><p>Completed: '+j.completed.length+' · Failed: '+j.failed.length+' · Remaining: '+j.pending.length+'</p>'+(j.failed.length?'<details open><summary>Failed descriptions</summary>'+j.failed.map(x=>'<p>'+safe(x.title)+' — '+safe(x.error)+'</p>').join("")+'</details>':"");
+ }finally{j.processing=false;controls.forEach(b=>b.disabled=false);saveYoutubeDescriptionJob()}
+}
+async function resumeYoutubeDescriptionReplacement(){if(!youtubeDescriptionJob)return status("No saved description task.");if(!youtubeDescriptionJob.pending.length)return status("No remaining descriptions to update.");youtubeDescriptionJob.status="Resuming";youtubeDescriptionJob.failed=[];saveYoutubeDescriptionJob();await processYoutubeDescriptionJob()}
+
 const YT_COMMENT_CHECKPOINT_KEY = "frost_youtube_comment_replace_v2";
 const YT_COMMENT_HISTORY_KEY = "frost_youtube_comment_history_v1";
 let youtubeCommentMatches = [];
@@ -1760,6 +1832,7 @@ function renderYoutubeCommentHistory() {
     area.innerHTML = '<p class="ytm-muted">No previous tasks yet. Your scans and replacements will appear here.</p>';
     return;
   }
+  renderYoutubeOverallHistory();
   area.innerHTML = youtubeCommentHistory.map((h, i) =>
     '<div class="admin-record" style="margin:8px 0"><strong>Task ' + (i + 1) + ' · ' + safe(new Date(h.updatedAt || h.createdAt).toLocaleString()) + '</strong>' +
     '<p>Scanned: ' + (h.scanned || 0) + ' · Updated: ' + (h.updated || 0) + ' · Failed: ' + (h.failed || 0) + ' · Remaining: ' + (h.remaining || 0) + '</p>' +
@@ -1901,6 +1974,7 @@ if (youtubeCommentCheckpoint) {
 } else {
   setTimeout(renderYoutubeCommentHistory, 0);
 }
+setTimeout(()=>{renderYoutubeOverallHistory();if(youtubeDescriptionJob&&$("youtubeDescriptionTaskProgress"))$("youtubeDescriptionTaskProgress").textContent="Saved description task restored · Completed: "+youtubeDescriptionJob.completed.length+" · Failed: "+youtubeDescriptionJob.failed.length+" · Remaining: "+youtubeDescriptionJob.pending.length;},0);
 const youtubeGenericJobs = {};
 function startYoutubeGenericJob(key,label,items,progressId,buttonId,runBatch){
   youtubeGenericJobs[key]={key,label,items,total:items.length,processed:0,succeeded:[],failed:[],progressId,buttonId,runBatch,processing:false};
