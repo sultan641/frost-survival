@@ -1486,6 +1486,11 @@ Subscribe and stay connected with Frost Survival! ❤️</textarea>
           </div>
         </div>
         <div id="youtubeCommentEditProgress" class="admin-record" aria-live="polite" style="margin-top:10px;display:none"></div>
+        <details id="youtubeCommentHistoryPanel" style="margin-top:16px" open>
+          <summary><strong>📚 Comment History — previous tasks, results & remaining work</strong></summary>
+          <p class="ytm-muted">Open an old task to review its comments, change its replacement invite, and retry unfinished comments.</p>
+          <div id="youtubeCommentHistory"></div>
+        </details>
       </section>
 
       <section class="ytm-card">
@@ -1724,24 +1729,84 @@ async function applyYoutubeLinkFix() {
     total: ids.length,
     processed: 0,
     const YT_COMMENT_CHECKPOINT_KEY = "frost_youtube_comment_replace_v2";
+const YT_COMMENT_HISTORY_KEY = "frost_youtube_comment_history_v1";
 let youtubeCommentMatches = [];
 let youtubeCommentCheckpoint = (() => { try { return JSON.parse(localStorage.getItem(YT_COMMENT_CHECKPOINT_KEY) || "null"); } catch (_) { return null; } })();
-function saveYoutubeCommentCheckpoint() { try { localStorage.setItem(YT_COMMENT_CHECKPOINT_KEY, JSON.stringify(youtubeCommentCheckpoint)); } catch (_) {} }
+let youtubeCommentHistory = (() => { try { return JSON.parse(localStorage.getItem(YT_COMMENT_HISTORY_KEY) || "[]"); } catch (_) { return []; } })();
+function persistYoutubeCommentHistory() { try { localStorage.setItem(YT_COMMENT_HISTORY_KEY, JSON.stringify(youtubeCommentHistory.slice(0, 12))); } catch (_) { try { localStorage.setItem(YT_COMMENT_HISTORY_KEY, JSON.stringify(youtubeCommentHistory.slice(0, 4))); } catch (_) {} } }
+function snapshotYoutubeCommentJob(cp) {
+  if (!cp) return;
+  const record = {
+    id: cp.jobId || ("job-" + Date.now()), jobId: cp.jobId || ("job-" + Date.now()),
+    createdAt: cp.createdAt || new Date().toISOString(), updatedAt: new Date().toISOString(),
+    status: cp.scanComplete ? (cp.pending?.length || cp.failed?.length ? "Needs attention" : "Scan complete") : "Scan incomplete",
+    newLink: cp.newLink || "", scanned: cp.scanComments?.length || 0,
+    updated: cp.succeeded?.length || 0, failed: cp.failed?.length || 0,
+    remaining: cp.pending?.length || 0, scanComplete: !!cp.scanComplete,
+    scanPageToken: cp.scanPageToken || "", scanComments: cp.scanComments || [],
+    pending: cp.pending || [], succeeded: cp.succeeded || [], failures: cp.failed || []
+  };
+  const idx = youtubeCommentHistory.findIndex(x => x.jobId === record.jobId);
+  if (idx >= 0) youtubeCommentHistory[idx] = record;
+  else youtubeCommentHistory.unshift(record);
+  youtubeCommentHistory = youtubeCommentHistory.slice(0, 12);
+  persistYoutubeCommentHistory();
+}
+function saveYoutubeCommentCheckpoint() {
+  try { localStorage.setItem(YT_COMMENT_CHECKPOINT_KEY, JSON.stringify(youtubeCommentCheckpoint)); } catch (_) {}
+  snapshotYoutubeCommentJob(youtubeCommentCheckpoint);
+  renderYoutubeCommentHistory();
+}
+function renderYoutubeCommentHistory() {
+  const area = $("youtubeCommentHistory");
+  if (!area) return;
+  if (!youtubeCommentHistory.length) { area.innerHTML = '<p class="ytm-muted">No previous comment tasks yet. Completed and paused tasks will appear here.</p>'; return; }
+  area.innerHTML = youtubeCommentHistory.map((h, index) =>
+    '<div class="admin-record" style="margin:8px 0"><strong>Task ' + (index + 1) + ' · ' + safe(new Date(h.updatedAt || h.createdAt).toLocaleString()) + '</strong>' +
+    '<p>Scanned: ' + (h.scanned || 0) + ' · Updated: ' + (h.updated || 0) + ' · Failed: ' + (h.failed || 0) + ' · Remaining: ' + (h.remaining || 0) + '</p>' +
+    '<p>New invite: ' + safe(h.newLink || "Not set") + ' · ' + safe(h.status || "Saved") + '</p>' +
+    '<button type="button" onclick="loadYoutubeCommentHistoryTask(' + JSON.stringify(h.jobId) + ')">Open / edit / resume this task</button></div>'
+  ).join("");
+}
+function loadYoutubeCommentHistoryTask(jobId) {
+  const record = youtubeCommentHistory.find(x => x.jobId === jobId);
+  if (!record) return status("This history task could not be found on this device.");
+  youtubeCommentCheckpoint = {
+    jobId: record.jobId, createdAt: record.createdAt,
+    scanComments: record.scanComments || [], scanPageToken: record.scanPageToken || "",
+    scanComplete: !!record.scanComplete, pending: record.pending || [],
+    succeeded: record.succeeded || [], failed: record.failures || [],
+    newLink: record.newLink || ""
+  };
+  youtubeCommentMatches = youtubeCommentCheckpoint.scanComments;
+  try { localStorage.setItem(YT_COMMENT_CHECKPOINT_KEY, JSON.stringify(youtubeCommentCheckpoint)); } catch (_) {}
+  const input = $("youtubeCommentNewLink");
+  if (input) input.value = youtubeCommentCheckpoint.newLink;
+  renderYoutubeDiscordComments();
+  const controls = $("youtubeCommentReplaceControls");
+  if (controls) controls.hidden = !youtubeCommentCheckpoint.scanComments.length;
+  showYoutubeCommentProgress("History task loaded. Updated: " + youtubeCommentCheckpoint.succeeded.length + " · Failed: " + youtubeCommentCheckpoint.failed.length + " · Remaining: " + youtubeCommentCheckpoint.pending.length + ". You can edit the invite above, then resume.");
+  $("youtubeCommentManager")?.scrollIntoView({ behavior: "smooth", block: "start" });
+}
 function renderYoutubeDiscordComments() {
   const area = $("youtubeCommentResults"), controls = $("youtubeCommentReplaceControls");
   if (!area) return;
   const list = youtubeCommentMatches;
-  area.innerHTML = '<div class="ytm-stat"><strong>' + list.length + '</strong><span class="ytm-muted">Editable comments with Discord links found so far</span></div>' +
-    (list.length ? '<p class="ytm-muted">Preview of original comments (only comments owned by your connected channel can be edited).</p><details><summary>Preview found comments (' + list.length + ')</summary>' +
+  area.innerHTML = '<div class="ytm-stat"><strong>' + list.length + '</strong><span class="ytm-muted">Editable comments with Discord links found</span></div>' +
+    (list.length ? '<details><summary>Preview found comments (' + list.length + ')</summary>' +
     list.map(c => '<div class="admin-record"><strong>' + safe(c.videoId || "Channel comment") + '</strong><p style="white-space:pre-wrap;overflow-wrap:anywhere">' + safe(c.text) + '</p></div>').join("") + '</details>' : '<p>No matching comments saved yet.</p>');
   if (controls) controls.hidden = !list.length;
 }
 async function scanYoutubeDiscordComments(resume = false) {
   const button = $("youtubeScanCommentsBtn"), area = $("youtubeCommentResults");
   if (button) button.disabled = true;
-  if (!resume || !youtubeCommentCheckpoint || youtubeCommentCheckpoint.scanComplete) {
-    youtubeCommentCheckpoint = { scanComments: [], scanPageToken: "", scanComplete: false, pending: [], succeeded: [], failed: [], newLink: "https://discord.gg/NvVr9JpE4h" };
+  if (!resume) {
+    youtubeCommentCheckpoint = { jobId: "job-" + Date.now(), createdAt: new Date().toISOString(), scanComments: [], scanPageToken: "", scanComplete: false, pending: [], succeeded: [], failed: [], newLink: $("youtubeCommentNewLink")?.value.trim() || "https://discord.gg/NvVr9JpE4h" };
+    youtubeCommentMatches = [];
     saveYoutubeCommentCheckpoint();
+  } else if (!youtubeCommentCheckpoint || youtubeCommentCheckpoint.scanComplete) {
+    if (button) button.disabled = false;
+    return status("There is no unfinished scan to continue. Start a new scan or open a task from History.");
   }
   const cp = youtubeCommentCheckpoint;
   if (area) area.textContent = "Scanning comments… " + cp.scanComments.length + " matches saved.";
@@ -1755,15 +1820,14 @@ async function scanYoutubeDiscordComments(resume = false) {
       if (area) area.textContent = "Scan progress: " + cp.scanComments.length + " matching comments saved.";
     }
     youtubeCommentMatches = cp.scanComments;
-    cp.pending = cp.scanComments.slice();
-    cp.failed = [];
+    cp.pending = cp.scanComments.filter(c => !cp.succeeded.some(x => x.id === c.id));
     saveYoutubeCommentCheckpoint();
     renderYoutubeDiscordComments();
     if (area) area.insertAdjacentHTML("beforeend", '<p><strong>Scan complete.</strong> ' + cp.scanComments.length + ' editable comments contain Discord links.</p>');
   } catch (e) {
     youtubeCommentMatches = cp.scanComments;
     renderYoutubeDiscordComments();
-    if (area) area.insertAdjacentHTML("beforeend", '<p><strong>Scan paused:</strong> ' + safe(e.message) + '<br>Saved ' + cp.scanComments.length + ' matches. Press Scan / continue scan after quota resets.</p>');
+    if (area) area.insertAdjacentHTML("beforeend", '<p><strong>Scan paused:</strong> ' + safe(e.message) + '<br>Saved ' + cp.scanComments.length + ' matches. Continue this scan from the same browser after the issue clears.</p>');
   } finally { if (button) button.disabled = false; }
 }
 function showYoutubeCommentProgress(message) {
@@ -1783,9 +1847,12 @@ async function replaceAllYoutubeDiscordComments(resume = false) {
     cp.failed = [];
     saveYoutubeCommentCheckpoint();
     if (!confirm("Replace Discord links in " + cp.pending.length + " remaining editable comments with " + newLink + "?")) return;
-  } else if (!cp.pending?.length) {
-    cp.pending = (cp.failed || []).map(x => cp.scanComments.find(c => c.id === x.id)).filter(Boolean);
+  } else {
+    cp.newLink = newLink;
+    const failedIds = new Set((cp.failed || []).map(x => x.id));
+    if (!cp.pending?.length) cp.pending = cp.scanComments.filter(c => failedIds.has(c.id));
     cp.failed = [];
+    saveYoutubeCommentCheckpoint();
   }
   const button = $("youtubeReplaceAllCommentsBtn"), resumeButton = $("youtubeResumeCommentsBtn");
   if (button) button.disabled = true;
@@ -1793,7 +1860,7 @@ async function replaceAllYoutubeDiscordComments(resume = false) {
   let quotaPaused = false;
   while (cp.pending.length) {
     const batch = cp.pending.slice(0, 10);
-    showYoutubeCommentProgress("Updated: " + cp.succeeded.length + " · Failed: " + cp.failed.length + " · Remaining: " + cp.pending.length + " · Processing batch…");
+    showYoutubeCommentProgress("Updated: " + cp.succeeded.length + " · Failed: " + cp.failed.length + " · Remaining: " + cp.pending.length + " · Processing…");
     try {
       const result = await youtubeLinkRequest("replace-comments", { comments: batch, newLink: cp.newLink });
       const successIds = new Set((result.succeeded || []).map(x => x.id));
@@ -1802,28 +1869,27 @@ async function replaceAllYoutubeDiscordComments(resume = false) {
       cp.failed.push(...failures);
       cp.pending = cp.pending.filter(c => !successIds.has(c.id) && !failures.some(f => f.id === c.id));
       const quotaFailure = failures.some(f => /quotaExceeded|quota.*exceed|dailyLimitExceeded/i.test(f.error || ""));
+      saveYoutubeCommentCheckpoint();
       if (quotaFailure) { quotaPaused = true; break; }
     } catch (e) {
+      saveYoutubeCommentCheckpoint();
       if (/quotaExceeded|quota.*exceed|HTTP 403|403/i.test(e.message)) quotaPaused = true;
       break;
     }
-    saveYoutubeCommentCheckpoint();
   }
   saveYoutubeCommentCheckpoint();
-  const total = cp.scanComments.length;
-  showYoutubeCommentProgress((quotaPaused ? "PAUSED — YouTube API quota reached. " : cp.pending.length ? "PAUSED — Some comments need retry. " : "FINISHED. ") +
-    "Updated: " + cp.succeeded.length + " · Failed: " + cp.failed.length + " · Remaining: " + cp.pending.length + " · Scanned: " + total +
-    (quotaPaused ? ". Your progress is saved on this device. Wait for quota reset, then press Resume unfinished replacements." : ""));
+  showYoutubeCommentProgress((quotaPaused ? "PAUSED — YouTube API quota reached. " : cp.pending.length || cp.failed.length ? "PAUSED — Some comments need retry. " : "FINISHED. ") +
+    "Updated: " + cp.succeeded.length + " · Failed: " + cp.failed.length + " · Remaining: " + cp.pending.length + " · Scanned: " + cp.scanComments.length +
+    (quotaPaused ? ". Progress saved. Edit the invite if needed, then press Resume after quota resets." : ""));
   if (button) button.disabled = false;
   if (resumeButton) resumeButton.disabled = false;
 }
 if (youtubeCommentCheckpoint) {
   youtubeCommentMatches = youtubeCommentCheckpoint.scanComments || [];
-  setTimeout(() => { renderYoutubeDiscordComments(); if (youtubeCommentCheckpoint?.pending?.length) showYoutubeCommentProgress("Saved progress restored. Updated: " + (youtubeCommentCheckpoint.succeeded?.length || 0) + " · Remaining: " + youtubeCommentCheckpoint.pending.length + ". Press Resume unfinished replacements."); }, 0);
-}
-ditable comments were updated successfully.</p>');
-  if (button) button.disabled = false;
-  await scanYoutubeDiscordComments();
+  setTimeout(() => {
+    renderYoutubeDiscordComments(); renderYoutubeCommentHistory();
+    if (youtubeCommentCheckpoint?.pending?.length || youtubeCommentCheckpoint?.failed?.length) showYoutubeCommentProgress("Saved task restored. Updated: " + (youtubeCommentCheckpoint.succeeded?.length || 0) + " · Failed: " + (youtubeCommentCheckpoint.failed?.length || 0) + " · Remaining: " + (youtubeCommentCheckpoint.pending?.length || 0) + ". Open History to edit or resume.");
+  }, 0);
 }
 const youtubeGenericJobs = {};
 function startYoutubeGenericJob(key,label,items,progressId,buttonId,runBatch){
