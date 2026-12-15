@@ -1414,7 +1414,7 @@ async function scanYoutubeOldLinks() {
       area.textContent = "Scanning all channel videos… " + allVideos.length + " videos checked (" + pageNumber + " batches).";
     } while (pageToken);
     const uniqueLinks = Array.from(new Set(allVideos.flatMap(v => v.links || [])));
-    const oldLinks = uniqueLinks.filter(link => !link.includes("discord.gg/G8gQKnkUg4"));
+    const oldLinks = uniqueLinks.filter(link => !link.includes("discord.gg/NvVr9JpE4h"));
     const oldOccurrences = allVideos.reduce((n, v) => n + Number(v.occurrences || 0), 0);
     youtubeLinkScan = { totalVideos: allVideos.length, matchedVideos: allVideos.filter(v => v.occurrences > 0).length,
       totalOccurrences: oldOccurrences, videos: allVideos, uniqueLinks, oldLinks };
@@ -1454,36 +1454,15 @@ function renderYoutubeLinkMatches() {
         <strong>Post your Frost Survival comment</strong>
         <p class="ytm-muted">Post to selected videos, or choose all videos. Review the text before posting.</p>
         <details style="margin-top:8px"><summary>View / edit promotional comment</summary>
-          <textarea id="youtubeBulkComment" rows="10" placeholder="Write the comment to post on selected videos">❄️ FROST SURVIVAL — GAME HUB
+          <textarea id="youtubeBulkComment" rows="10" placeholder="Write the comment to post on selected videos">❄️ Join the Frost Survival Community!
 
-⬇️ Main Website & Downloads:
-https://sultan641.github.io/frost-survival/
+🎮 Join our Discord for updates, support, gift codes and community events:
+https://discord.gg/NvVr9JpE4h
 
-🚀 Join Our Discord:
-https://discord.gg/G8gQKnkUg4
+🌐 Official Website:
+https://frostsurvival.com/
 
-👤 Discord Username: sultan_gld
-
-🎮 Game Downloads:
-
-🔹 Whiteout Survival V4:
-https://sultan641.github.io/frost-survival/wos-v4.html
-
-🔹 Whiteout Survival V5 China:
-https://sultan641.github.io/frost-survival/v5-china.html
-
-🔹 Whiteout Survival V5 Europe:
-https://sultan641.github.io/frost-survival/v5-europe.html
-
-🔹 KingShot V4:
-https://sultan641.github.io/frost-survival/kingshot-v4.html
-
-🎁 Gift Codes:
-Check the website for the latest gift codes and updates!
-
-Join our Discord for support, news, downloads and community events.
-
-FROST SURVIVAL — Your Ultimate 4X Gaming Hub!</textarea>
+Subscribe and stay connected with Frost Survival! ❤️
         </details>
         <div class="ytm-actions" style="margin-top:10px">
           <button id="youtubePostCommentBtn" onclick="postYoutubeComments()">Post to selected</button>
@@ -1512,7 +1491,7 @@ FROST SURVIVAL — Your Ultimate 4X Gaming Hub!</textarea>
       <details class="ytm-card">
         <summary><strong>Advanced tools — descriptions & link audit</strong></summary>
         <p class="ytm-muted">Replace old Discord invites without changing other description text.</p>
-        <label>New Discord invite</label><input id="youtubeNewLink" value="https://discord.gg/G8gQKnkUg4" placeholder="New Discord invite">
+        <label>New Discord invite</label><input id="youtubeNewLink" value="https://discord.gg/NvVr9JpE4h" placeholder="New Discord invite">
         <button id="youtubeApplyBtn" onclick="applyYoutubeLinkFix()">Replace invites in selected videos</button>
         <div id="youtubeLinkProgress" class="admin-record" aria-live="polite" style="margin-top:10px;display:none"></div>
         <hr>
