@@ -1415,7 +1415,7 @@ async function scanYoutubeOldLinks() {
       area.textContent = "Scanning all channel videos… " + allVideos.length + " videos checked (" + pageNumber + " batches).";
     } while (pageToken);
     const uniqueLinks = Array.from(new Set(allVideos.flatMap(v => v.links || [])));
-    const oldLinks = uniqueLinks.filter(link => !link.includes("discord.gg/NvVr9JpE4h"));
+    const oldLinks = uniqueLinks.filter(link => !link.includes("discord.gg/ghTQ9FeM6W") && !link.includes("discord.gg/NvVr9JpE4h"));
     const oldOccurrences = allVideos.reduce((n, v) => n + Number(v.occurrences || 0), 0);
     youtubeLinkScan = { totalVideos: allVideos.length, matchedVideos: allVideos.filter(v => v.occurrences > 0).length,
       totalOccurrences: oldOccurrences, videos: allVideos, uniqueLinks, oldLinks };
@@ -1458,7 +1458,7 @@ function renderYoutubeLinkMatches() {
           <textarea id="youtubeBulkComment" rows="10" placeholder="Write the comment to post on selected videos">❄️ Join the Frost Survival Community!
 
 🎮 Join our Discord for updates, support, gift codes and community events:
-https://discord.gg/NvVr9JpE4h
+https://discord.gg/ghTQ9FeM6W
 
 🌐 Official Website:
 https://frostsurvival.com/
@@ -1480,7 +1480,7 @@ Subscribe and stay connected with Frost Survival! ❤️</textarea>
         <div id="youtubeCommentResults" style="margin-top:12px"></div>
         <div id="youtubeCommentReplaceControls" hidden style="margin-top:14px">
           <label for="youtubeCommentNewLink"><strong>2. New Discord invite</strong></label>
-          <input id="youtubeCommentNewLink" type="url" value="https://discord.gg/NvVr9JpE4h" placeholder="https://discord.gg/your-invite">
+          <input id="youtubeCommentNewLink" type="url" value="https://discord.gg/ghTQ9FeM6W" placeholder="https://discord.gg/your-invite">
           <div class="ytm-actions" style="margin-top:10px">
             <button id="youtubeReplaceAllCommentsBtn" type="button" onclick="replaceAllYoutubeDiscordComments(false)">3. Replace all remaining links</button>
             <button id="youtubeResumeCommentsBtn" type="button" onclick="replaceAllYoutubeDiscordComments(true)">Resume unfinished replacements</button>
@@ -1516,7 +1516,7 @@ Subscribe and stay connected with Frost Survival! ❤️</textarea>
         <div class="ytm-actions"><button type="button" onclick="scanYoutubeDescriptionLinks()">1. Scan descriptions for old links</button></div>
         <div id="youtubeDescriptionScanSummary" class="admin-record">Run Load All Channel Videos first.</div>
         <label>Old links to find (one per line)</label><textarea id="youtubeDescriptionOldLinks" rows="3" placeholder="https://discord.gg/oldInvite"></textarea>
-        <label>Replacement links (same order, one per line)</label><textarea id="youtubeDescriptionNewLinks" rows="3" placeholder="https://discord.gg/NvVr9JpE4h"></textarea>
+        <label>Replacement links (same order, one per line)</label><textarea id="youtubeDescriptionNewLinks" rows="3" placeholder="https://discord.gg/ghTQ9FeM6W"></textarea>
         <p class="ytm-muted">Each old link is replaced by the new link on the same line. Leave old links empty to append the new links to descriptions.</p>
         <div class="ytm-actions"><button type="button" onclick="previewYoutubeDescriptionChanges()">2. Preview changes</button><button type="button" onclick="startYoutubeDescriptionReplacement()">3. Replace links in matching descriptions</button><button type="button" class="secondary" onclick="resumeYoutubeDescriptionReplacement()">Resume remaining</button></div>
         <div id="youtubeDescriptionPreview"></div><div id="youtubeDescriptionTaskProgress" class="admin-record" aria-live="polite"></div>
@@ -1525,7 +1525,7 @@ Subscribe and stay connected with Frost Survival! ❤️</textarea>
       <details class="ytm-card">
         <summary><strong>Advanced tools — descriptions & link audit</strong></summary>
         <p class="ytm-muted">Replace old Discord invites without changing other description text.</p>
-        <label>New Discord invite</label><input id="youtubeNewLink" value="https://discord.gg/NvVr9JpE4h" placeholder="New Discord invite">
+        <label>New Discord invite</label><input id="youtubeNewLink" value="https://discord.gg/ghTQ9FeM6W" placeholder="New Discord invite">
         <button id="youtubeApplyBtn" onclick="applyYoutubeLinkFix()">Replace invites in selected videos</button>
         <div id="youtubeLinkProgress" class="admin-record" aria-live="polite" style="margin-top:10px;display:none"></div>
         <hr>
@@ -1882,7 +1882,7 @@ async function scanYoutubeDiscordComments(resume = false) {
       jobId: "job-" + Date.now(), createdAt: new Date().toISOString(),
       scanComments: [], scanPageToken: "", scanComplete: false,
       pending: [], succeeded: [], failed: [],
-      newLink: $("youtubeCommentNewLink")?.value.trim() || "https://discord.gg/NvVr9JpE4h"
+      newLink: $("youtubeCommentNewLink")?.value.trim() || "https://discord.gg/ghTQ9FeM6W"
     };
     youtubeCommentMatches = [];
     saveYoutubeCommentCheckpoint();
