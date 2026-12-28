@@ -2,7 +2,7 @@ const SB_URL="https://xnixsavppmmvbzfnybus.supabase.co",SB_KEY="sb_publishable_t
 const db=window.supabase.createClient(SB_URL,SB_KEY);
 let user=null,site=null,sites=[],plan="free",premiumActive=false,aiMessages=[];
 const $=id=>document.getElementById(id),esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const builderInviteUrl="https://sultan641.github.io/frost-survival/builder.html";
+const builderInviteUrl="https://frostsurvival.com/builder.html";
 async function shareBuilderLink(copyOnly=false){const status=$("inviteStatus");try{if(!copyOnly&&navigator.share){await navigator.share({title:"Frost Survival Website Builder",text:"Create your own gaming community website.",url:builderInviteUrl});status.textContent="Share menu opened.";}else{await navigator.clipboard.writeText(builderInviteUrl);status.textContent="Registration link copied."}}catch(e){if(e.name!=="AbortError")status.textContent="Copy this link: "+builderInviteUrl}}
 $("shareBuilder").onclick=()=>shareBuilderLink(false);$("copyBuilder").onclick=()=>shareBuilderLink(true);$("shareBuilderFromDashboard").onclick=()=>shareBuilderLink(false);
 function entry(type,item={}){const box=document.createElement("div");box.className="entry";box.dataset.entry=type;const fields=type==="game"?[["name","Game name"],["url","Download URL"],["promo","Promo code"],["description","Short description"]]:type==="social"?[["label","Platform"],["url","Profile / invite URL"]]:type==="gift"?[["game","Game"],["code","Gift code"],["expires","Expiry (optional)"]]:type==="page"?[["title","Page title"],["slug","Page ID (letters/numbers/hyphens)"],["body","Page content"]]:[["title","Announcement title"],["message","Announcement text"],["game","Game name (optional — leave blank for all games)"]];
@@ -57,7 +57,7 @@ async function authAction(buttonId,action){
  try{
   let result;
   if(action==="signup"){
-   result=await db.auth.signUp({email,password,options:{emailRedirectTo:"https://sultan641.github.io/frost-survival/builder.html"}});
+   result=await db.auth.signUp({email,password,options:{emailRedirectTo:"https://frostsurvival.com/builder.html"}});
    if(result.error)throw result.error;
    if(result.data?.session){status.textContent="Account created. Loading dashboard…";await load();}
    else if(result.data?.user?.identities?.length===0){status.textContent="This email is already registered. Use Sign In or reset your password.";}

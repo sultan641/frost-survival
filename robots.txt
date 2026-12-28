@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://sultan641.github.io/frost-survival/sitemap.xml
+Sitemap: https://frostsurvival.com/sitemap.xml
