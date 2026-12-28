@@ -2,7 +2,8 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#06182c"><title>Frost Growth Center</title><link rel="stylesheet" href="style.css?v=20261108-growth"><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 .growth-wrap{max-width:1100px;margin:28px auto;padding:0 16px}.growth-panel{background:#081d34;border:1px solid #20577e;border-radius:14px;padding:18px;margin:14px 0}.growth-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px}.growth-stat{padding:16px;border:1px solid #285779;border-radius:10px;background:#0c2947}.growth-stat strong{display:block;font-size:27px;color:#42d4ff}.growth-stat span,.muted{color:#b7cce0;font-size:13px}.growth-panel input,.growth-panel select{width:100%;box-sizing:border-box;margin:7px 0 14px;padding:12px;background:#031326;color:#fff;border:1px solid #365d7d;border-radius:8px}.growth-panel button,.growth-panel a.btn{margin:5px 5px 5px 0}.growth-list{line-height:1.9;overflow-wrap:anywhere}.growth-link{color:#7de4ff}.status{min-height:24px}
-</style></head><body><header class="top"><div class="wrap nav"><a class="brand" href="index.html"><span class="logo">❄</span><span>FROST <i>SURVIVAL</i><small>GROWTH CENTER</small></span></a><nav><a href="index.html">Public Site</a><a href="admin.html">Admin Console</a></nav></div></header>
+</style><link rel="stylesheet" href="cleanwhite-theme.css?v=premium2">
+</head><body><header class="top"><div class="wrap nav"><a class="brand" href="index.html"><span class="logo">❄</span><span>FROST <i>SURVIVAL</i><small>GROWTH CENTER</small></span></a><nav><a href="index.html">Public Site</a><a href="admin.html">Admin Console</a></nav></div></header>
 <main class="growth-wrap"><h1>📈 Frost Survival Growth Center</h1><p class="muted">Owner-only traffic reports, campaign links, search visibility and promotion tools.</p>
 <section id="login" class="growth-panel"><h2>Admin sign in required</h2><p>Open the Admin Console and sign in with the owner account first.</p><a class="btn" href="admin.html">Open Admin Console</a></section>
 <div id="dashboard" hidden>
@@ -30,4 +31,4 @@ const build=()=>{const u=new URL("https://sultan641.github.io/frost-survival"+do
 document.getElementById("copyLink").onclick=async()=>{try{await navigator.clipboard.writeText(document.getElementById("campaignUrl").value);status.textContent="Campaign link copied.";}catch(e){document.getElementById("campaignUrl").select();status.textContent="Select and copy the link.";}};build();
 })();
 </script><script src="analytics.js?v=6"></script><script src="back-navigation.js?v=1"></script>
-</body></html>
+<script src="redesign.js?v=premium2" defer></script></body></html>

@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 520" role="img" aria-label="Friendly HOTOUT SUPPORT AI robot">
+<defs>
+<linearGradient id="body" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#dbeafe"/></linearGradient>
+<linearGradient id="accent" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#38bdf8"/><stop offset=".55" stop-color="#818cf8"/><stop offset="1" stop-color="#f472b6"/></linearGradient>
+<linearGradient id="face" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0f2a4a"/><stop offset="1" stop-color="#123a63"/></linearGradient>
+</defs>
+<circle cx="260" cy="255" r="218" fill="#eef6ff"/>
+<circle cx="260" cy="255" r="218" fill="none" stroke="#bae6fd" stroke-width="3" stroke-dasharray="10 14"/>
+<circle cx="96" cy="150" r="10" fill="#38bdf8"/><circle cx="438" cy="128" r="13" fill="#f472b6"/>
+<circle cx="452" cy="352" r="9" fill="#34d399"/><circle cx="78" cy="372" r="12" fill="#fbbf24"/>
+<path d="M112 150h62M382 128h-48M452 352h-54M78 372h58" stroke="#c7d2fe" stroke-width="4" stroke-linecap="round"/>
+<!-- antenna -->
+<path d="M260 92V58" stroke="#38bdf8" stroke-width="10" stroke-linecap="round"/>
+<circle cx="260" cy="46" r="18" fill="url(#accent)"/><circle cx="254" cy="40" r="6" fill="#fff" opacity=".85"/>
+<!-- ears / headset -->
+<rect x="112" y="196" width="34" height="86" rx="17" fill="url(#accent)"/>
+<rect x="374" y="196" width="34" height="86" rx="17" fill="url(#accent)"/>
+<path d="M392 282c0 44-34 66-74 66" fill="none" stroke="#38bdf8" stroke-width="10" stroke-linecap="round"/>
+<circle cx="312" cy="350" r="13" fill="#f472b6"/>
+<!-- head -->
+<rect x="140" y="92" width="240" height="208" rx="58" fill="url(#body)" stroke="#bfdbfe" stroke-width="4"/>
+<rect x="168" y="122" width="184" height="138" rx="42" fill="url(#face)"/>
+<circle cx="222" cy="182" r="17" fill="#7dd3fc"/><circle cx="298" cy="182" r="17" fill="#7dd3fc"/>
+<circle cx="228" cy="176" r="6" fill="#fff"/><circle cx="304" cy="176" r="6" fill="#fff"/>
+<path d="M228 224c18 16 46 16 64 0" fill="none" stroke="#7dd3fc" stroke-width="9" stroke-linecap="round"/>
+<circle cx="192" cy="216" r="10" fill="#f9a8d4" opacity=".8"/><circle cx="328" cy="216" r="10" fill="#f9a8d4" opacity=".8"/>
+<!-- body -->
+<path d="M196 316h128l22 112a24 24 0 0 1-24 29H198a24 24 0 0 1-24-29z" fill="url(#body)" stroke="#bfdbfe" stroke-width="4"/>
+<path d="M260 348l14 28 31 4-22 22 5 31-28-15-28 15 5-31-22-22 31-4z" fill="url(#accent)"/>
+<!-- arms waving/helping -->
+<path d="M188 340c-44 6-66-22-62-62" fill="none" stroke="#93c5fd" stroke-width="26" stroke-linecap="round"/>
+<circle cx="126" cy="268" r="24" fill="#fff" stroke="#bfdbfe" stroke-width="4"/>
+<path d="M332 340c42 14 70-4 78-44" fill="none" stroke="#93c5fd" stroke-width="26" stroke-linecap="round"/>
+<circle cx="414" cy="286" r="24" fill="#fff" stroke="#bfdbfe" stroke-width="4"/>
+<ellipse cx="260" cy="478" rx="118" ry="16" fill="#dbeafe"/>
+</svg>
