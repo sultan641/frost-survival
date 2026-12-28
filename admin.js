@@ -709,7 +709,7 @@ async function loadTrafficAnalytics(days = 7) {
   };
   const sources = group(views, r => r.campaign_source
     ? [r.campaign_source,r.campaign_medium,r.campaign_name].filter(Boolean).join(" / ")
-    : (r.referrer_host && r.referrer_host !== "sultan641.github.io" ? r.referrer_host : "Direct / untagged"));
+    : (r.referrer_host && r.referrer_host !== "frostsurvival.com" ? r.referrer_host : "Direct / untagged"));
   const pages = group(views, r => r.page_path || "/");
   const devices = group(views, r => r.device_type || "Unknown");
   const targets = group(rows.filter(r => r.target_host && ["promotion_click","external_click","discord_click","youtube_click","game_click"].includes(r.event_type)), r => r.target_host);
