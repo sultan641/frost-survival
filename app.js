@@ -319,7 +319,7 @@ function applyShareLock(enabled) {
     let isInternalPage = false;
     try {
       const target = new URL(href, window.location.href);
-      const internalPages = new Set(["index.html", "wos-v4.html", "v5-europe.html", "v5-china.html", "kingshot-v4.html"]);
+      const internalPages = new Set(["index.html", "wos-v4.html", "v5-europe.html", "kingshot-v4.html"]);
       isInternalPage = target.origin === window.location.origin && internalPages.has(target.pathname.split("/").pop().toLowerCase());
     } catch (_) {}
     if (isInternalPage) {
@@ -561,7 +561,6 @@ document.addEventListener("DOMContentLoaded", () => {
 const HOME_GAMES = [
   { name: "Whiteout Survival V4", label: "WOS V4", href: "wos-v4.html" },
   { name: "Whiteout Survival V5 Europe", label: "WOS V5 Europe", href: "v5-europe.html" },
-  { name: "Whiteout Survival V5 China", label: "WOS V5 China", href: "v5-china.html" },
   { name: "KingShot V4", label: "KingShot V4", href: "kingshot-v4.html" }
 ];
 
