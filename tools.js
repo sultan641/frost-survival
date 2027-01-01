@@ -3,7 +3,7 @@ const SUPABASE_KEY="sb_publishable_tx2KV3IddBr70wmLIrsLzQ_1DSHcUdT";
 const ADMIN_UID="9cd04a06-6937-474a-9b13-ea39b2c3bd35";
 const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 const $=id=>document.getElementById(id);
-const games=["Whiteout Survival V4","Whiteout Survival V5 Europe","Whiteout Survival V5 China","KingShot V4"];
+const games=["Whiteout Survival V4","Whiteout Survival V5 Europe","KingShot V4"];
 function safe(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 function num(id){return Math.max(0,Number($(id)?.value)||0)}
 function fmt(n){return Math.round(n).toLocaleString("en-US")}

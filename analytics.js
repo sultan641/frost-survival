@@ -71,14 +71,14 @@
       const href = destination.href.toLowerCase();
       const internalPath = destination.pathname.toLowerCase();
       if (destination.origin === window.location.origin) {
-        if (/wos-v4|v5-europe|v5-china|kingshot-v4/.test(internalPath)) record("game_click", host);
+        if (/wos-v4|v5-europe|kingshot-v4/.test(internalPath)) record("game_click", host);
         else if (/tools\.html/.test(internalPath)) record("tool_use", host);
         return;
       }
       if (path.includes("promotion")) record("promotion_click", host);
       else if (host.includes("discord.gg") || host.includes("discord.com")) record("discord_click", host);
       else if (host.includes("youtube.com") || host.includes("youtu.be")) record("youtube_click", host);
-      else if (/wos-v4|v5-europe|v5-china|kingshot-v4|landing\.|passport\.|europeeu1/.test(href)) record("game_click", host);
+      else if (/wos-v4|v5-europe|kingshot-v4|landing\.|passport\.|europeeu1/.test(href)) record("game_click", host);
       else if (path.includes("promotion") || /top\.gg|reddit\.com|bing\.com|google\.com|advertis|promotion/i.test(href)) record("promotion_click", host);
       else record("external_click", host);
       return;
